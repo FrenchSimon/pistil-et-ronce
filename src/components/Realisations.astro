@@ -29,9 +29,10 @@ const realisations: Realisation[] = [
   { photo: atelier, legende: "L'atelier, un matin d'arrivage" },
 ];
 
-/* Largeur d'une colonne : 3 colonnes dès 900 px (gouttière 24 px), 2 en dessous */
-const colonne = '(min-width: 1440px) 411px, (min-width: 900px) calc((89vw - 48px) / 3), calc((100vw - 64px) / 2)';
-const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw - 48px) * 2 / 3 + 24px), calc((100vw - 64px) / 2)';
+/* Largeur d'une photo : 3 colonnes dès 900 px (gouttière 24 px), une diapositive du carrousel en dessous */
+const diapositive = 'min(72vw, 360px)';
+const colonne = `(min-width: 1440px) 411px, (min-width: 900px) calc((89vw - 48px) / 3), ${diapositive}`;
+const deuxColonnes = `(min-width: 1440px) 846px, (min-width: 900px) calc((89vw - 48px) * 2 / 3 + 24px), ${diapositive}`;
 ---
 
 <section id="realisations" class="realisations" aria-labelledby="realisations-titre">
@@ -40,7 +41,8 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
   <div class="conteneur">
     <h2 id="realisations-titre">Nos bouquets et décors de mariage</h2>
 
-    <ul class="realisations__grille liste-nue">
+    {/* Carrousel sous 900 px : la liste défile à l'horizontale, focusable pour défiler au clavier avec les flèches */}
+    <ul id="realisations-liste" class="realisations__grille liste-nue" tabindex="0" aria-labelledby="realisations-titre">
       {realisations.map(({ photo, legende, large }, index) => (
         <li class:list={['realisation', { 'realisation--large': large }]}>
           <figure>
@@ -63,12 +65,65 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
       ))}
     </ul>
 
+    {/* Boutons du carrousel : masqués sans script, affichés par le script ci-dessous */}
+    <div class="realisations__commandes" hidden>
+      <button type="button" class="realisations__bouton" data-sens="-1" aria-controls="realisations-liste">
+        <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 8H2M8 2 2 8l6 6"></path></svg>
+        <span class="visuellement-masque">Photo précédente</span>
+      </button>
+      <button type="button" class="realisations__bouton" data-sens="1" aria-controls="realisations-liste">
+        <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8H16M10 2l6 6-6 6"></path></svg>
+        <span class="visuellement-masque">Photo suivante</span>
+      </button>
+    </div>
+
     <div class="realisations__appel">
       <p>Un mariage, un événement&nbsp;? Imaginons votre décor ensemble.</p>
       <a class="bouton-secondaire" href="#contact" data-objet="Mariage ou événement">Demander un devis</a>
     </div>
   </div>
 </section>
+
+<script>
+  const liste = document.getElementById('realisations-liste');
+  const commandes = document.querySelector<HTMLElement>('.realisations__commandes');
+
+  if (liste && commandes) {
+    const boutons = commandes.querySelectorAll<HTMLButtonElement>('.realisations__bouton');
+
+    // Avance d'une photo (largeur d'une diapositive + gouttière) ; le défilement doux vient du CSS.
+    const pas = () => {
+      const photo = liste.querySelector('li');
+      return photo ? photo.getBoundingClientRect().width + parseFloat(getComputedStyle(liste).columnGap) : liste.clientWidth;
+    };
+
+    // Aux extrémités, le bouton reste focusable mais signale qu'il est inactif.
+    const majBoutons = () => {
+      const fin = liste.scrollWidth - liste.clientWidth - 1;
+      boutons.forEach((bouton) => {
+        const inactif = bouton.dataset.sens === '-1' ? liste.scrollLeft <= 1 : liste.scrollLeft >= fin;
+        bouton.setAttribute('aria-disabled', String(inactif));
+      });
+    };
+
+    boutons.forEach((bouton) => {
+      bouton.addEventListener('click', () => {
+        if (bouton.getAttribute('aria-disabled') === 'true') return;
+        liste.scrollBy({ left: Number(bouton.dataset.sens) * pas() });
+      });
+    });
+
+    let attente = 0;
+    liste.addEventListener('scroll', () => {
+      cancelAnimationFrame(attente);
+      attente = requestAnimationFrame(majBoutons);
+    }, { passive: true });
+    window.addEventListener('resize', majBoutons);
+
+    majBoutons();
+    commandes.hidden = false;
+  }
+</script>
 
 <style>
   .realisations {
@@ -81,17 +136,93 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
     line-height: 1.1;
   }
 
-  /* 2 colonnes, 3 dès 900 px ; la photo en paysage s'étale sur deux colonnes */
+  /*
+   * Mobile et tablette : carrousel en CSS seul. La liste défile à l'horizontale
+   * d'un bord à l'autre de l'écran, chaque photo s'aimante sur la marge, et la
+   * suivante dépasse pour inviter à faire glisser.
+   */
   .realisations__grille {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px 24px;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(240px, 72vw, 360px);
+    gap: var(--pas-3);
     margin-top: var(--pas-4);
+    margin-inline: calc(-1 * var(--marge-laterale));
+    padding: var(--pas-1) var(--marge-laterale) var(--pas-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--marge-laterale);
+    scrollbar-color: var(--lin) transparent;
+    scrollbar-width: thin;
   }
 
+  .realisations__grille:focus-visible {
+    outline-offset: -4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .realisations__grille {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .realisation {
+    scroll-snap-align: start;
+  }
+
+  /* Boutons précédent / suivant, alignés à droite sous le carrousel, dans le style du bouton « Revenir en haut » */
+  .realisations__commandes:not([hidden]) {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: var(--pas-1);
+  }
+
+  .realisations__bouton {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--sapin);
+    border-radius: 0 24px 0 24px;
+    background: var(--papier-clair);
+    color: var(--sapin);
+    cursor: pointer;
+  }
+
+  .realisations__bouton:hover:not([aria-disabled='true']) {
+    background: var(--sapin);
+    color: var(--papier);
+  }
+
+  /* Inactif, en bout de carrousel : estompé (les éléments inactifs sont exemptés de contraste) */
+  .realisations__bouton[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* Pas d'apparition au défilement dans le carrousel : la frise d'animation suit le défilement vertical */
+  @media (max-width: 899.98px) {
+    .realisation {
+      animation: none;
+    }
+  }
+
+  /* Ordinateur : grille de 3 colonnes ; la photo en paysage s'étale sur deux colonnes */
   @media (min-width: 900px) {
     .realisations__grille {
+      grid-auto-flow: row;
       grid-template-columns: repeat(3, 1fr);
+      gap: 40px 24px;
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .realisations__commandes:not([hidden]) {
+      display: none;
     }
 
     .realisation--large {
@@ -120,7 +251,8 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
   /* Cadre commun avec la photo d'accroche : passe-partout papier clair, filet lin, ombre cadre */
   .realisation :global(.realisation__photo) {
     width: 100%;
-    height: 260px;
+    height: auto;
+    aspect-ratio: 4 / 5;
     padding: 8px;
     border: 1px solid var(--lin);
     background: var(--papier-clair);
@@ -128,7 +260,7 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
     object-fit: cover;
   }
 
-  /* Sur une seule colonne, la photo en paysage est recadrée sur le bouquet, à droite du centre */
+  /* Dans le carrousel, la photo en paysage est recadrée sur le bouquet, à droite du centre */
   .realisation--large :global(.realisation__photo) {
     object-position: 66% 50%;
   }
@@ -136,6 +268,7 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
   @media (min-width: 900px) {
     .realisation :global(.realisation__photo) {
       height: 440px;
+      aspect-ratio: auto;
       padding: 12px;
     }
 
