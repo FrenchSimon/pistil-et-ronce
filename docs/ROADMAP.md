@@ -10,7 +10,7 @@ Règle : chaque étape se termine par un livrable que je valide avant de passer 
 | 3 | Direction artistique | Planche de style + maquette de l'accroche | 1 j | ✅ validé le 24/11 |
 | 4 | Stack | Proposition argumentée (`docs/stack.md`) | 0,25 j | ✅ validé le 24/11 : Astro 7 |
 | 5 | Réalisation | Site complet en local | 2 j | ✅ terminé le 25/11 (socle et sections le 24/11 ; mentions légales, appels à l'action, page 404, animations, SEO et sécurité le 25/11) |
-| 6 | Recette qualité | Rapport a11y, perf, SEO, sécurité, responsive | 0,5 j | ✅ le 25/11 (`docs/recette.md`) ; securityheaders.com A+ en production ; zoom testé dans Chrome le 29/11, Firefox à faire |
+| 6 | Recette qualité | Rapport a11y, perf, SEO, sécurité, responsive | 0,5 j | ✅ le 25/11 (`docs/recette.md`) ; securityheaders.com A+ en production ; zoom du navigateur validé le 29/11 |
 | 7 | Mise en ligne | URL Vercel de production | 0,25 j | ✅ le 25/11 : https://pistil-et-ronce.vercel.app ; lien ajouté dans le portfolio |
 | 8 | Étude de cas | Fiche portfolio à jour | — | ✅ le 25/11 (fiche `demo-fleuriste.md` du portfolio) |
 
@@ -61,7 +61,7 @@ Une PR par lot cohérent (socle, sections, finitions), sans captures : elles res
 - [x] **Performance :** Lighthouse mobile ≥ 95, LCP < 2,5 s, INP < 200 ms, CLS < 0,1 (25/11 en local : 96 à 98, CLS corrigé ; à confirmer en production).
 - [x] **Responsive :** 320, 375, 768, 1024, 1440 et 1920 px dans Chrome, sans débordement (25/11).
 - [x] **Navigateurs :** Firefox, Safari, iOS, Android, à la main (25/11).
-- [ ] **Zoom du navigateur :** 110, 125, 150, 175 et 200 % dans Chrome, plus 120 et 133 % dans Firefox, sur ordinateur (1280 et 1440 px) ; puis 400 % à 1280 px, l'équivalent de 320 px (WCAG 1.4.10). À chaque niveau : aucun débordement horizontal, aucun texte coupé ni chevauché, menu, carrousel, calendrier et formulaire utilisables. Ajouter le zoom du texte seul de Firefox (WCAG 1.4.4, jusqu'à 200 %). Chrome fait le 29/11 (`docs/recette.md`), sans défaut ; Firefox reste à faire à la main.
+- [x] **Zoom du navigateur :** 110, 125, 150, 175 et 200 % dans Chrome, plus 120 et 133 % dans Firefox, sur ordinateur (1280 et 1440 px) ; puis 400 % à 1280 px, l'équivalent de 320 px (WCAG 1.4.10). À chaque niveau : aucun débordement horizontal, aucun texte coupé ni chevauché, menu, carrousel, calendrier et formulaire utilisables. Ajouter le zoom du texte seul de Firefox (WCAG 1.4.4, jusqu'à 200 %). Fait le 29/11 (`docs/recette.md`) : Chrome avec Playwright, Firefox et zoom du texte seul à la main ; aucun défaut, seul point relevé : à 400 %, le bouton « Choisir une date » reprend le focus en partie hors de l'écran après Échap (conforme au critère 2.4.11).
 - [x] **Sécurité :** `npm audit` propre, A+ sur securityheaders.com en production (25/11).
 - [x] **Fiction :** relire que rien ne renvoie à une vraie boutique (liens, données structurées, photos).
 - [x] **Livrable :** tableau des résultats dans `docs/recette.md`, résumé dans la PR.

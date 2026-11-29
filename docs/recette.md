@@ -22,7 +22,7 @@
 | SEO | Un `h1` par page, titres hiérarchisés, `title`, `meta description`, `lang="fr"`, `noindex` | Conformes sur les 3 pages | ✅ |
 | Responsive | 320, 375, 768, 1024, 1440, 1920 px, 3 pages | Aucun débordement horizontal | ✅ |
 | Zoom | Chrome, 110 à 200 % (fenêtres de 1280 × 800 et 1440 × 900) et 400 % (1280 × 800), 3 pages | Aucun débordement, aucun texte coupé ; menu, calendriers et carrousel utilisables au clavier | ✅ |
-| Zoom | Firefox (120, 133 %) et zoom du texte seul (jusqu'à 200 %) | À tester à la main | ⏳ |
+| Zoom | Firefox (120, 133 %) et zoom du texte seul (jusqu'à 200 %) | Testés à la main par Simon Dabin, sans défaut | ✅ |
 | Navigateurs | Chrome | Testé | ✅ |
 | Navigateurs | Firefox, Safari, iOS, Android | Testés à la main (Playwright ne prend plus en charge Firefox ni WebKit sous macOS 12) | ✅ |
 | Sécurité | `npm audit` | 0 faille | ✅ |
@@ -46,7 +46,7 @@
 
 ## Zoom du navigateur
 
-Tests du 29/11/2026 dans Chrome 150 avec Playwright. Dans Chrome, un zoom de Z % sur une fenêtre L × H donne la même mise en page qu'une fenêtre de (L ÷ Z) × (H ÷ Z) : 200 % sur 1280 × 800 se teste donc à 640 × 400, et 400 % à 320 × 200.
+Tests du 29/11/2026 dans Chrome 150 avec Playwright, puis dans Firefox à la main. Dans Chrome, un zoom de Z % sur une fenêtre L × H donne la même mise en page qu'une fenêtre de (L ÷ Z) × (H ÷ Z) : 200 % sur 1280 × 800 se teste donc à 640 × 400, et 400 % à 320 × 200.
 
 | Zoom | Fenêtre 1280 × 800 | Fenêtre 1440 × 900 | Résultat |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Tests du 29/11/2026 dans Chrome 150 avec Playwright. Dans Chrome, un zoom de Z %
 - **Mise en page :** sur les 3 pages et à chaque niveau, aucun débordement horizontal, aucun élément qui dépasse, aucune image sans dimensions ; captures relues à 200 et 400 % sans texte coupé ni chevauché.
 - **Ce qui s'ouvre :** à 175, 200 et 400 %, le menu mobile et le calendrier des saisons tiennent dans la fenêtre et défilent ; tous leurs liens s'atteignent au clavier ; Échap les ferme. Le calendrier de date, plus haut que la fenêtre à 400 %, suit le défilement de la page : mois, flèches et jours viennent à l'écran quand ils prennent le focus.
 - **Point relevé, sans correction :** à 400 %, après Échap dans le calendrier de date, le bouton « Choisir une date » reprend le focus en n'étant visible que sur 13 px de ses 44. Le critère 2.4.11 (focus non masqué) n'interdit qu'un élément entièrement caché.
-- **Restent à faire à la main :** Firefox (niveaux 120 et 133 %, absents de Chrome) et son zoom du texte seul jusqu'à 200 % (WCAG 1.4.4).
+- **Firefox, à la main :** niveaux 120 et 133 % (absents de Chrome) et zoom du texte seul jusqu'à 200 % (WCAG 1.4.4) testés le 29/11 par Simon Dabin, sans défaut.
 
 ## En production
 
