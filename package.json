@@ -14,7 +14,8 @@
     "photos": "node scripts/etalonner-photos.mjs",
     "icone": "node scripts/icone-ios.mjs",
     "plan:extraire": "node scripts/plan/extraire.mjs",
-    "plan": "node scripts/plan/dessiner.mjs"
+    "plan": "node scripts/plan/dessiner.mjs",
+    "controler": "node scripts/controler.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"

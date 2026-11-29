@@ -26,6 +26,7 @@ npm run dev      # serveur de développement : http://localhost:4321
 npm run build    # site statique dans dist/
 npm run preview  # aperçu du build
 npm run check    # contrôle des types et des composants Astro
+npm run controler # contrôles qualité et sécurité de dist/ et src/, après le build
 npm run photos   # étalonne les photos de contenu/photos/ vers src/assets/photos/
 ```
 
