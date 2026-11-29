@@ -47,4 +47,4 @@ Ajouter une ligne `| AAAA-MM-JJ | <étape> validée : <ce qui a été mis à jou
 
 ## 7. Compte rendu, puis arrêt
 
-Trois lignes au plus : ce qui a été mis à jour, l'étape suivante d'après la roadmap (sans la commencer), et la prochaine décision attendue (PR à ouvrir ? fusion ? nettoyage de branche ?). Ne pas pousser, ne pas ouvrir de PR, ne pas supprimer de branche sans demande explicite.
+Trois lignes au plus : ce qui a été mis à jour, l'étape suivante d'après la roadmap (sans la commencer), et la prochaine décision attendue (PR à ouvrir ? fusion ?). Ne pas pousser, ne pas ouvrir de PR, ne pas supprimer de branche sans demande explicite.
