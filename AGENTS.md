@@ -29,6 +29,7 @@ Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfo
 - **Ne jamais commencer une étape avant que j'aie validé la précédente.** Présenter chaque livrable, puis attendre ma validation.
 - **Chronométrer :** noter le temps de chaque session dans `docs/TEMPS-PASSE.md`, fichier local ignoré par Git : le temps passé ne doit pas être public (pour confirmer le délai d'environ 1 semaine de l'offre).
 - Me rappeler brièvement l'étape en cours, la prochaine action à valider et les blocages éventuels.
+- **Skills du dépôt** (`.claude/skills/`) : `demarrer-etape` avant chaque étape, `cloturer-etape` à chaque validation, `controles-pr` avant chaque PR, `captures-responsive` pour vérifier le rendu.
 
 ## Stack
 
