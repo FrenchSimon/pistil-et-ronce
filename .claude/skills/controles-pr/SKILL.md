@@ -52,4 +52,4 @@ Titre en Conventional Commits français. Corps :
 - check : ✓ · build : ✓ · controler : ✓ (N avertissements : … ; erreurs connues : … (étape X)) · audit : ✓
 ```
 
-Terminer le corps par la ligne d'attribution demandée par le système. Pas de captures dans la PR. Créer avec `gh pr create --body-file - <<'EOF'`. Après fusion, **proposer** le nettoyage de la branche sans l'exécuter (jamais `--delete-branch`).
+Terminer le corps par la ligne d'attribution demandée par le système. Pas de captures dans la PR. Créer avec `gh pr create --body-file - <<'EOF'`. Fusion et nettoyage de la branche : skill `fusionner-pr`.
