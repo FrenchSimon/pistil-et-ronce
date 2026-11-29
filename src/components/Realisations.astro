@@ -29,9 +29,10 @@ const realisations: Realisation[] = [
   { photo: atelier, legende: "L'atelier, un matin d'arrivage" },
 ];
 
-/* Largeur d'une colonne : 3 colonnes dès 900 px (gouttière 24 px), 2 en dessous */
-const colonne = '(min-width: 1440px) 411px, (min-width: 900px) calc((89vw - 48px) / 3), calc((100vw - 64px) / 2)';
-const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw - 48px) * 2 / 3 + 24px), calc((100vw - 64px) / 2)';
+/* Largeur d'une photo : 3 colonnes dès 900 px (gouttière 24 px), une diapositive du carrousel en dessous */
+const diapositive = 'min(72vw, 360px)';
+const colonne = `(min-width: 1440px) 411px, (min-width: 900px) calc((89vw - 48px) / 3), ${diapositive}`;
+const deuxColonnes = `(min-width: 1440px) 846px, (min-width: 900px) calc((89vw - 48px) * 2 / 3 + 24px), ${diapositive}`;
 ---
 
 <section id="realisations" class="realisations" aria-labelledby="realisations-titre">
@@ -40,7 +41,8 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
   <div class="conteneur">
     <h2 id="realisations-titre">Nos bouquets et décors de mariage</h2>
 
-    <ul class="realisations__grille liste-nue">
+    {/* Carrousel sous 900 px : la liste défile à l'horizontale, focusable pour défiler au clavier avec les flèches */}
+    <ul class="realisations__grille liste-nue" tabindex="0" aria-labelledby="realisations-titre">
       {realisations.map(({ photo, legende, large }, index) => (
         <li class:list={['realisation', { 'realisation--large': large }]}>
           <figure>
@@ -81,17 +83,52 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
     line-height: 1.1;
   }
 
-  /* 2 colonnes, 3 dès 900 px ; la photo en paysage s'étale sur deux colonnes */
+  /*
+   * Mobile et tablette : carrousel en CSS seul. La liste défile à l'horizontale
+   * d'un bord à l'autre de l'écran, chaque photo s'aimante sur la marge, et la
+   * suivante dépasse pour inviter à faire glisser.
+   */
   .realisations__grille {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px 24px;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(240px, 72vw, 360px);
+    gap: var(--pas-3);
     margin-top: var(--pas-4);
+    margin-inline: calc(-1 * var(--marge-laterale));
+    padding: var(--pas-1) var(--marge-laterale) var(--pas-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--marge-laterale);
+    scrollbar-color: var(--lin) transparent;
+    scrollbar-width: thin;
   }
 
+  .realisations__grille:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .realisation {
+    scroll-snap-align: start;
+  }
+
+  /* Pas d'apparition au défilement dans le carrousel : la frise d'animation suit le défilement vertical */
+  @media (max-width: 899.98px) {
+    .realisation {
+      animation: none;
+    }
+  }
+
+  /* Ordinateur : grille de 3 colonnes ; la photo en paysage s'étale sur deux colonnes */
   @media (min-width: 900px) {
     .realisations__grille {
+      grid-auto-flow: row;
       grid-template-columns: repeat(3, 1fr);
+      gap: 40px 24px;
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+      scroll-snap-type: none;
     }
 
     .realisation--large {
@@ -120,7 +157,8 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
   /* Cadre commun avec la photo d'accroche : passe-partout papier clair, filet lin, ombre cadre */
   .realisation :global(.realisation__photo) {
     width: 100%;
-    height: 260px;
+    height: auto;
+    aspect-ratio: 4 / 5;
     padding: 8px;
     border: 1px solid var(--lin);
     background: var(--papier-clair);
@@ -128,7 +166,7 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
     object-fit: cover;
   }
 
-  /* Sur une seule colonne, la photo en paysage est recadrée sur le bouquet, à droite du centre */
+  /* Dans le carrousel, la photo en paysage est recadrée sur le bouquet, à droite du centre */
   .realisation--large :global(.realisation__photo) {
     object-position: 66% 50%;
   }
@@ -136,6 +174,7 @@ const deuxColonnes = '(min-width: 1440px) 846px, (min-width: 900px) calc((89vw -
   @media (min-width: 900px) {
     .realisation :global(.realisation__photo) {
       height: 440px;
+      aspect-ratio: auto;
       padding: 12px;
     }
 
