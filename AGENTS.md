@@ -52,7 +52,14 @@ Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfo
 
 ### Commit direct ou pull request
 
-Chaque push sur `main` part en production (Vercel), et il n'y a pas de CI GitHub : seulement les contrôles locaux (`controles-pr`) et le build de prévisualisation Vercel sur les PR. D'où cette règle :
+**Avant la mise en ligne** (pas encore de production à protéger) : **une seule PR par étape**, pas une par section ni par retouche.
+
+- Une branche par étape (`docs/textes`, `feat/realisation`…), commits atomiques en local, sans PR intermédiaire.
+- Pousser la branche seulement sur ma demande, par exemple pour voir sa prévisualisation Vercel (construite sans PR).
+- À la fin de l'étape : `controles-pr`, puis une PR qui résume l'étape ; la recette complète passe avant la PR de mise en ligne.
+- Jamais de commit direct sur `main` si le projet Vercel y est déjà relié : chaque push déploie.
+
+**Après la mise en ligne**, chaque push sur `main` part en production (Vercel), et il n'y a pas de CI GitHub : seulement les contrôles locaux (`controles-pr`) et le build de prévisualisation Vercel sur les PR. D'où cette règle :
 
 - **Commit direct sur `main`**, seulement si **tout** est vrai :
   - il ne touche que `README.md` ou un fichier de `docs/` autre que `textes.md` et `direction-artistique.md` ;
