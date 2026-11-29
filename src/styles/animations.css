@@ -43,12 +43,6 @@
     transform: translate(2px, -2px);
   }
 
-  /* Champ fleuri de l'accroche : apparaît en fondu au chargement (purement décoratif) */
-
-  .accroche__champ {
-    animation: fondu 1.2s var(--courbe-douce) both;
-  }
-
   /* Fenêtres (calendrier des saisons, menu mobile) : fondu à l'ouverture et à la fermeture */
 
   .calendrier[popover] {
@@ -112,12 +106,6 @@
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
-  }
-}
-
-@keyframes fondu {
-  from {
-    opacity: 0;
   }
 }
 
