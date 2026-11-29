@@ -31,6 +31,9 @@ Sinon : s'arrêter et dire ce qui bloque. En cas de conflit, proposer de mettre 
 
 - `git switch main && git pull --ff-only`.
 - Déploiement de production : `gh api repos/FrenchSimon/pistil-et-ronce/commits/main/status --jq .state` doit valoir `success` (si `pending`, revérifier plus tard). Si la PR touche le site, contrôler https://pistil-et-ronce.vercel.app.
+- Journal du portfolio : si la PR porte une décision importante hors étape (outillage, règle de travail, choix technique), et que `cloturer-etape` ne l'a pas déjà notée, ajouter une ligne au tableau « Journal des décisions » de `~/Local Sites/portfolio/ROADMAP.md` :
+  `| AAAA-MM-JJ | Pistil & Ronce : <décision> (PR #N) | <raison, ce qui a été écarté> |`.
+  Ce dossier est hors du dépôt : rien à commiter ici.
 
 ## 5. Nettoyage : seulement à partir de 10 branches fusionnées
 
