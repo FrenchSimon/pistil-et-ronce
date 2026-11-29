@@ -41,7 +41,7 @@ Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfo
 - Commits **atomiques** (un changement cohérent), au format **Conventional Commits** en français : `feat: ajoute la section Prestations`, `fix:`, `docs:`, `chore:`, `style:`.
 - `main` reste toujours déployable ; chaque étape se fait sur une branche `feat/<nom>` ou `docs/<nom>`.
 - Créer des branches et commiter **en local sans me demander**. **Ne jamais pousser sans que je le demande.**
-- Fusion dans `main` uniquement par **pull request**, **après mon accord**. La PR dit ce qui change et comment le vérifier. Les captures servent à vérifier le rendu en local (`.playwright-mcp/`, ignoré par Git) : jamais sur le dépôt distant, ni dans les PR.
+- Arrivée sur `main` : commit direct ou pull request selon la règle ci-dessous. La PR dit ce qui change et comment le vérifier. Les captures servent à vérifier le rendu en local (`.playwright-mcp/`, ignoré par Git) : jamais sur le dépôt distant, ni dans les PR.
 - **Ne jamais supprimer une branche** (locale ou distante) sans mon accord, même après une fusion : pas de `--delete-branch`. Proposer le nettoyage et attendre ma réponse.
 - **Le dépôt est public et sert de vitrine pour des clients potentiels :** il doit rester propre et lisible.
   - Le `README` présente le projet : but, stack, captures, lien vers la démo.
@@ -49,6 +49,24 @@ Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfo
   - Aucun fichier temporaire, brouillon ou capture de test n'est versionné.
   - Pas de code commenté ni de `TODO` oublié.
   - Les branches fusionnées sont supprimées, après mon accord.
+
+### Commit direct ou pull request
+
+Chaque push sur `main` part en production (Vercel), et il n'y a pas de CI GitHub : seulement les contrôles locaux (`controles-pr`) et le build de prévisualisation Vercel sur les PR. D'où cette règle :
+
+- **Commit direct sur `main`**, seulement si **tout** est vrai :
+  - il ne touche que `README.md` ou un fichier de `docs/` autre que `textes.md` et `direction-artistique.md` ;
+  - c'est une correction sans décision : coquille, lien cassé, date, case de suivi oubliée ;
+  - il ne fait partie d'aucune étape en cours ni d'aucun livrable à valider.
+
+  Présenter le diff, commiter en local, ne pousser que sur ma demande.
+- **Branche + PR** (`gh pr create`, après `controles-pr`) dans tous les autres cas, notamment dès que le changement touche :
+  - le site : `src/`, `public/`, `contenu/`, `astro.config.mjs` ;
+  - la production et la sécurité : `vercel.json`, `package.json`, `package-lock.json`, `.npmrc`, `.nvmrc`, `.gitignore` ;
+  - les règles et l'outillage : `AGENTS.md`, `CLAUDE.md`, `.claude/`, `scripts/` ;
+  - un contenu validé : `docs/textes.md`, `docs/direction-artistique.md`.
+- **En cas de doute : PR.**
+- **Fusion et nettoyage** : skill `fusionner-pr`, jamais sans mon accord explicite pour cette PR.
 
 ## Sécurité
 
