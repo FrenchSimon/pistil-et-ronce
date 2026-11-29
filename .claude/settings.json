@@ -19,6 +19,16 @@
       "Bash(git branch -d *)",
       "Bash(git branch -D *)",
       "Bash(git reset --hard *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(gh pr merge --admin*)",
+      "Bash(gh pr merge * --admin*)",
+      "Bash(gh pr merge * --delete-branch*)",
+      "Bash(gh pr merge * -d*)"
     ]
   }
 }
