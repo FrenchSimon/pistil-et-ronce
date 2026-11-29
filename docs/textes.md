@@ -1,5 +1,6 @@
 # Textes — Pistil & Ronce (one page)
 
+> Version 1.12 — 2026-11-29 · Statut : **validé** (v1.12 : libellés des boutons du carrousel des réalisations)
 > Version 1.11 — 2026-11-25 · Statut : **validé** (v1.11 : titre de l'accroche et titres des prestations et des réalisations, avec les mots-clés du référencement)
 > Version 1.10 — 2026-11-25 · Statut : **validé** (v1.10 : textes des données structurées, § 1)
 > Version 1.9 — 2026-11-25 · Statut : **validé** (v1.9 : textes de la page 404, § 12)
@@ -95,6 +96,8 @@ Légendes et textes alternatifs (adaptés aux photos le 24/11, voir `photos.md`)
 6. Composition de roses pour un dîner d'entreprise
 7. Couronne de l'Avent en branches de sapin, avec ses bougies rouges
 8. L'atelier, un matin d'arrivage
+
+**Boutons du carrousel** (mobile et tablette ; flèches seules, textes lus par les lecteurs d'écran) : Photo précédente · Photo suivante
 
 **Sous la galerie :** Un mariage, un événement ? Imaginons votre décor ensemble. · **Demander un devis** (bouton → formulaire, Objet « Mariage ou événement »)
 
