@@ -2,6 +2,8 @@
 
 Toujours répondre en français (messages, synthèses, commentaires, docs, commits). Le site est en français uniquement.
 
+N'utilise jamais les tirets quadratins (U+2014).
+
 ## Contexte du projet
 
 Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfolio de Simon Dabin, développeur freelance.
