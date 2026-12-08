@@ -81,6 +81,7 @@ Une PR par lot cohérent (socle, sections, finitions), sans captures : elles res
 ## Évolutions
 
 - [x] Accroche plus impactante (08/12, branche `feat/accroche-plein-cadre`) : photo de fond plein cadre (guirlande d'églantier et de sureau d'Annie Spratt, retenue parmi 240 photos Unsplash), texte centré sous la guirlande, bande photo sous 900 px, hauteurs bornées pour garder titre et bouton visibles sur les écrans peu hauts ; bouton « Commander » de l'en-tête en aplat pivoine ; légende de l'ancienne photo retirée (`textes.md` v1.13) ; direction artistique mise à jour.
+- [x] En-tête posé sur la photo de l'accroche (08/12, branche `feat/header-sur-photo`) : piste A retenue parmi 3 comparées sur une page locale ; sur l'accueil seulement, la photo remonte sous la barre (93 px) avec un voile papier ; bouton « Commander » de l'en-tête revenu en secondaire (contour pivoine) ; direction artistique mise à jour.
 
 ## Décisions ouvertes
 
