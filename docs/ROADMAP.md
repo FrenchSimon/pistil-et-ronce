@@ -78,8 +78,13 @@ Une PR par lot cohérent (socle, sections, finitions), sans captures : elles res
 - [x] Captures avant/après, scores Lighthouse, bilan du design obtenu avec l'IA (ce qui a marché, ce qu'il a fallu reprendre) (25/11, captures rangées dans le portfolio).
 - [x] Mettre à jour `demo-fleuriste.md` et le journal de `ROADMAP.md` du portfolio (25/11).
 
+## Évolutions
+
+- [x] Accroche plus impactante (08/12, branche `feat/accroche-plein-cadre`) : photo de fond plein cadre (guirlande d'églantier et de sureau d'Annie Spratt, retenue parmi 240 photos Unsplash), texte centré sous la guirlande, bande photo sous 900 px, hauteurs bornées pour garder titre et bouton visibles sur les écrans peu hauts ; bouton « Commander » de l'en-tête en aplat pivoine ; légende de l'ancienne photo retirée (`textes.md` v1.13) ; direction artistique mise à jour.
+
 ## Décisions ouvertes
 
+- [ ] Vérifier l'accroche dans Safari (iPhone ou Mac récent) : WebKit de Playwright n'est plus disponible sur macOS 12 (noté le 08/12).
 - [x] Adresse du site : sous-domaine Vercel, `pistil-et-ronce.vercel.app` (décidé le 25/11).
 - [x] Carte : image statique, style sur mesure en niveaux de gris (décidé le 24/11).
 - [x] Section « Notre façon de faire » : gardée (décidé le 24/11).
