@@ -1,6 +1,6 @@
 # Textes — Pistil & Ronce (one page)
 
-> Version 1.13 — 2026-12-08 · Statut : **validé** (v1.13 : légende de la photo d'accroche retirée, la photo devient un fond décoratif)
+> Version 1.13 · 2026-12-08 · Statut : **validé** (v1.13 : légende de la photo d'accroche retirée, la photo devient un fond décoratif)
 > Version 1.12 — 2026-11-29 · Statut : **validé** (v1.12 : libellés des boutons du carrousel des réalisations)
 > Version 1.11 — 2026-11-25 · Statut : **validé** (v1.11 : titre de l'accroche et titres des prestations et des réalisations, avec les mots-clés du référencement)
 > Version 1.10 — 2026-11-25 · Statut : **validé** (v1.10 : textes des données structurées, § 1)
