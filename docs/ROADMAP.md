@@ -1,4 +1,4 @@
-# Roadmap — Pistil & Ronce
+# Roadmap · Pistil & Ronce
 
 Objectif : un site vitrine one page en ligne en **~1 semaine** (≈ 5 jours de travail), au niveau d'un vrai client.
 Règle : chaque étape se termine par un livrable que je valide avant de passer à la suivante. Le temps est noté dans `docs/TEMPS-PASSE.md` (local, hors du dépôt).
@@ -12,9 +12,9 @@ Règle : chaque étape se termine par un livrable que je valide avant de passer 
 | 5 | Réalisation | Site complet en local | 2 j | ✅ terminé le 25/11 (socle et sections le 24/11 ; mentions légales, appels à l'action, page 404, animations, SEO et sécurité le 25/11) |
 | 6 | Recette qualité | Rapport a11y, perf, SEO, sécurité, responsive | 0,5 j | ✅ le 25/11 (`docs/recette.md`) ; securityheaders.com A+ en production ; zoom du navigateur validé le 29/11 |
 | 7 | Mise en ligne | URL Vercel de production | 0,25 j | ✅ le 25/11 : https://pistil-et-ronce.vercel.app ; lien ajouté dans le portfolio |
-| 8 | Étude de cas | Fiche portfolio à jour | — | ✅ le 25/11 (fiche `demo-fleuriste.md` du portfolio) |
+| 8 | Étude de cas | Fiche portfolio à jour | – | ✅ le 25/11 (fiche `demo-fleuriste.md` du portfolio) |
 
-## 2. Photos — `docs/photos`
+## 2. Photos (`docs/photos`)
 
 - [x] Lister les besoins : accroche (1, format large), prestations (4), galerie (6 à 8), image de partage Open Graph (1).
 - [x] Chercher sur Unsplash / Pexels une série cohérente (lumière, tons, style) : 2 ou 3 candidates par emplacement.
@@ -22,7 +22,7 @@ Règle : chaque étape se termine par un livrable que je valide avant de passer 
 - [x] Noter auteur, source et URL dans `docs/photos.md`. Adapter les textes alternatifs de la galerie (accord requis, texte validé).
 - [x] **Livrable :** planche contact des choix, puis originaux dans `contenu/photos/` après validation.
 
-## 3. Direction artistique — `docs/direction-artistique`
+## 3. Direction artistique (`docs/direction-artistique`)
 
 - [x] Ambiance : 2 ou 3 pistes courtes (mots-clés, références de style, pas de copie d'un vrai fleuriste).
 - [x] Palette avec contrastes AA vérifiés pour chaque paire texte/fond.
@@ -31,12 +31,12 @@ Règle : chaque étape se termine par un livrable que je valide avant de passer 
 - [x] Composants : boutons, liens, champs, cartes de prestation, bandeau démo, états de focus.
 - [x] **Livrable :** planche de style + maquette de l'accroche en mobile et en bureau.
 
-## 4. Stack — `docs/stack.md`
+## 4. Stack (`docs/stack.md`)
 
 - [x] Proposition argumentée selon les critères d'`AGENTS.md` : statique, rapide, sans CMS, Vercel. Pistes à comparer : Astro, Eleventy, HTML + Vite.
 - [x] Points à trancher en même temps : pipeline d'images (AVIF/WebP, `srcset`), outil de rendu du plan statique (données OpenStreetMap, style en niveaux de gris), format des mentions légales (page dédiée ou fenêtre).
 
-## 5. Réalisation — `feat/<section>`, un commit par section
+## 5. Réalisation (`feat/<section>`, un commit par section)
 
 1. [x] **Socle :** projet, polices, variables de style, mise en page, lien d'évitement, bandeau démo, en-tête et navigation, pied de page.
 2. [x] **Accroche** (image LCP prioritaire, non différée).
