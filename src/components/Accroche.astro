@@ -16,7 +16,7 @@ const infos = [
     src={fond}
     formats={['avif', 'webp']}
     widths={[640, 960, 1280, 1600, 2000]}
-    sizes="(min-width: 900px) 100vw, 116vw"
+    sizes="(min-width: 900px) 100vw, calc(116vw + 150px)"
     alt=""
     priority
   />
@@ -59,9 +59,12 @@ const infos = [
   .accroche {
     --couronne-ideale: clamp(236px, 24vw, 346px);
     --couronne: clamp(170px, min(24vw, 31svh), 346px);
+    /* Barre de l'en-tête (92 px et son filet), sous laquelle la photo remonte */
+    --haut-barre: 93px;
 
     position: relative;
     display: flex;
+    margin-top: calc(-1 * var(--haut-barre));
     min-height: max(640px, min(92svh, 900px));
     overflow: hidden;
     isolation: isolate;
@@ -80,6 +83,30 @@ const infos = [
     width: 100%;
     height: auto;
     mask-image: linear-gradient(to bottom, #000 55%, transparent 85%);
+  }
+
+  /*
+   * En-tête posé sur la photo (accueil seulement) : il passe au-dessus de l'accroche,
+   * sans filet, et un voile papier en dégradé garde le logo et le menu lisibles.
+   */
+  :global(.en-tete:has(~ #contenu #accroche)) {
+    position: relative;
+    z-index: 1;
+    border-bottom-color: transparent;
+  }
+
+  .accroche::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: calc(var(--haut-barre) + 167px);
+    background: linear-gradient(
+      to bottom,
+      rgb(244 239 230 / 0.96),
+      rgb(244 239 230 / 0.85) var(--haut-barre),
+      rgb(244 239 230 / 0)
+    );
   }
 
   /* Voile papier derrière le texte, pour le contraste sur le bois */
@@ -157,7 +184,7 @@ const infos = [
   /* Mobile : la guirlande devient une bande en haut, le texte passe dessous, sur le papier. */
   @media (max-width: 899.98px) {
     .accroche {
-      --haut-photo: clamp(200px, min(72vw, 42svh), 520px);
+      --haut-photo: calc(clamp(200px, min(72vw, 42svh), 520px) + var(--haut-barre));
     }
 
     .accroche :global(.accroche__fond) {
@@ -166,6 +193,10 @@ const infos = [
       object-fit: cover;
       object-position: 50% 0%;
       mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+    }
+
+    .accroche::before {
+      height: calc(var(--haut-barre) + 90px);
     }
 
     .accroche::after {
