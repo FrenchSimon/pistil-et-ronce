@@ -16,7 +16,7 @@ const infos = [
     src={fond}
     formats={['avif', 'webp']}
     widths={[640, 960, 1280, 1600, 2000]}
-    sizes="(min-width: 900px) max(100vw, 1600px), 116vw"
+    sizes="(min-width: 900px) 100vw, 116vw"
     alt=""
     priority
   />
@@ -50,7 +50,16 @@ const infos = [
 </section>
 
 <style>
+  /*
+   * Couronne : espace entre le haut de l'accroche et le titre, sous la guirlande.
+   * La photo suit la largeur, donc la guirlande aussi : la couronne idéale est en vw.
+   * Bornée par la hauteur d'écran pour que le titre et le bouton restent visibles sur
+   * les portables peu hauts ; la photo remonte alors de la différence.
+   */
   .accroche {
+    --couronne-ideale: clamp(236px, 24vw, 346px);
+    --couronne: clamp(170px, min(24vw, 31svh), 346px);
+
     position: relative;
     display: flex;
     min-height: max(640px, min(92svh, 900px));
@@ -58,26 +67,32 @@ const infos = [
     isolation: isolate;
   }
 
-  /* Photo décorative : la guirlande d'églantier et de sureau couronne le titre. */
+  /*
+   * Photo décorative : la guirlande d'églantier et de sureau couronne le titre.
+   * Toujours à la largeur de l'écran, au format de l'original ; le bas se fond dans
+   * le papier, si bien que les infos rapides restent sur un fond uni.
+   */
   .accroche :global(.accroche__fond) {
     position: absolute;
-    inset: 0;
+    top: calc(var(--couronne) - var(--couronne-ideale));
+    left: 0;
     z-index: -2;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 0%;
+    height: auto;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 85%);
   }
 
-  /* Voile papier : contraste du texte sur le bois, fondu vers la section suivante. */
+  /* Voile papier derrière le texte, pour le contraste sur le bois */
   .accroche::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-      radial-gradient(ellipse 56% 54% at 50% 60%, rgb(244 239 230 / 0.9) 40%, rgb(244 239 230 / 0) 100%),
-      linear-gradient(to bottom, rgb(244 239 230 / 0) 72%, var(--papier) 100%);
+    background: radial-gradient(
+      ellipse 56% 420px at 50% calc(var(--couronne) + 220px),
+      rgb(244 239 230 / 0.9) 40%,
+      rgb(244 239 230 / 0) 100%
+    );
   }
 
   .accroche__texte {
@@ -85,13 +100,13 @@ const infos = [
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    padding-block: clamp(236px, 31vw, 346px) var(--pas-6);
+    padding-block: var(--couronne) var(--pas-6);
     text-align: center;
   }
 
   .accroche__titre {
     max-width: 11em;
-    font-size: clamp(42px, 5.4vw, 76px);
+    font-size: clamp(42px, min(5.4vw, 7svh), 76px);
     line-height: 1.02;
     text-wrap: balance;
   }
@@ -142,19 +157,19 @@ const infos = [
   /* Mobile : la guirlande devient une bande en haut, le texte passe dessous, sur le papier. */
   @media (max-width: 899.98px) {
     .accroche {
-      --haut-photo: clamp(260px, 72vw, 520px);
+      --haut-photo: clamp(200px, min(72vw, 42svh), 520px);
     }
 
     .accroche :global(.accroche__fond) {
+      top: 0;
       height: var(--haut-photo);
+      object-fit: cover;
+      object-position: 50% 0%;
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
     }
 
     .accroche::after {
-      background: linear-gradient(
-        to bottom,
-        rgb(244 239 230 / 0) calc(var(--haut-photo) - 140px),
-        var(--papier) var(--haut-photo)
-      );
+      content: none;
     }
 
     .accroche__texte {
