@@ -1,5 +1,6 @@
 # Textes — Pistil & Ronce (one page)
 
+> Version 1.13 — 2026-12-08 · Statut : **validé** (v1.13 : légende de la photo d'accroche retirée, la photo devient un fond décoratif)
 > Version 1.12 — 2026-11-29 · Statut : **validé** (v1.12 : libellés des boutons du carrousel des réalisations)
 > Version 1.11 — 2026-11-25 · Statut : **validé** (v1.11 : titre de l'accroche et titres des prestations et des réalisations, avec les mots-clés du référencement)
 > Version 1.10 — 2026-11-25 · Statut : **validé** (v1.10 : textes des données structurées, § 1)
@@ -46,9 +47,9 @@ Bouton fixé en bas à droite (flèche seule, texte lu par les lecteurs d'écran
 
 **Infos rapides :** Ouvert du mardi au dimanche matin · Livraison dans Nantes et alentours · 2 rue des Glaneuses, Nantes
 
-**Légende de la photo :** Bouquet de saison, papier kraft et raphia
+**Texte alternatif de l'image de partage (Open Graph) :** Bouquet de roses anciennes et de bleuets sur papier kraft
 
-**Texte alternatif de la photo :** Bouquet de roses anciennes et de bleuets sur papier kraft
+> v1.13, validé le 08/12/2026 : l'accroche passe en photo de fond plein cadre (guirlande d'églantier et de sureau, décorative, `alt=""`). La légende « Bouquet de saison, papier kraft et raphia » est retirée, car elle décrivait l'ancienne photo ; le texte alternatif du bouquet sur kraft ne sert plus qu'à l'image de partage.
 
 ## 4. Prestations
 

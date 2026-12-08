@@ -42,10 +42,10 @@ Associations texte / fond permises (ratio) :
 
 Règles :
 1. **Jamais pivoine et sapin superposés.** Sur fond sapin, l'esperluette du logo passe en papier.
-2. **Un seul aplat pivoine visible par écran** : le bouton principal de la section (accroche : « Commander un bouquet » ; contact : « Envoyer »).
+2. **Un seul aplat pivoine visible par écran** : le bouton principal de la section (accroche : « Commander un bouquet » ; contact : « Envoyer »). Seule exception, le bouton « Commander » de l'en-tête, en aplat pivoine lui aussi (modifié le 08/12, à la demande de Simon).
 3. **Erreurs de formulaire** : en brique, jamais en pivoine (la pivoine reste la couleur de l'action), toujours avec icône et message relié au champ (`aria-describedby`) : la couleur n'est jamais le seul indice. Champ en erreur : bord brique 2 px.
-4. Ombre unique (`--ombre-cadre`) : `0 18px 40px -24px rgba(31, 58, 46, .35)`, sous le passe-partout de la photo d'accroche et des photos de la galerie.
-5. **Photos étalonnées** : les 12 photos reçoivent le même étalonnage léger (saturation 92 %, bleus atténués, noirs levés ; `scripts/etalonner-photos.mjs`) et les photos encadrées partagent le même passe-partout papier clair (14 px pour l'accroche, 12 px pour la galerie, 8 px sous 900 px). Les cartes de prestation gardent leur cadre de carte.
+4. Ombre unique (`--ombre-cadre`) : `0 18px 40px -24px rgba(31, 58, 46, .35)`, sous le passe-partout des photos de la galerie.
+5. **Photos étalonnées** : les 12 photos reçoivent le même étalonnage léger (saturation 92 %, bleus atténués, noirs levés ; `scripts/etalonner-photos.mjs`) et les photos encadrées partagent le même passe-partout papier clair (12 px pour la galerie, 8 px sous 900 px). La photo de fond de l'accroche n'a pas de passe-partout (modifié le 08/12). Les cartes de prestation gardent leur cadre de carte.
 
 ## Typographies (OFL, WOFF2 auto-hébergées, sous-ensemble latin, `font-display: swap`)
 
@@ -56,7 +56,7 @@ Règles :
 
 | Style | Police · taille / interligne | Remarque |
 |---|---|---|
-| Titre d'accroche (h1) | Cormorant 500 · `clamp(42px, 4.6vw, 64px)` / 1,04 | seconde moitié en italique ; `text-wrap: balance` |
+| Titre d'accroche (h1) | Cormorant 500 · `clamp(42px, min(5.4vw, 7svh), 76px)` / 1,02 | seconde moitié en italique ; centré, 11 em de large au plus (trois lignes en bureau) ; `text-wrap: balance` (modifié le 08/12) |
 | Titre de section (h2) | Cormorant 500 · `clamp(32px, 3vw, 40px)` / 1,1 | |
 | Titre de carte (h3) | Cormorant 600 · 26 / 32 | |
 | Surtitre | Cormorant italique 500 · 22 | sapin doux |
@@ -73,7 +73,7 @@ Règles :
 - Conteneur : `max-width: 1440px`, marges latérales `clamp(20px, 5.5vw, 80px)`.
 - Pas : 8 · 16 · 24 · 32 · 56 · 80 px. Sections : `padding-block: clamp(72px, 8.5vw, 120px)` (agrandi le 25/11).
 - Grilles de cartes : `repeat(auto-fit, minmax(250px, 1fr))`, gouttière 24 px. Exception, les 4 cartes de prestation : 1 colonne, 2 dès 600 px, 4 dès 1 150 px (`auto-fit` laissait une carte seule sur sa ligne vers 1 000 px).
-- Point de rupture unique : **900 px** (menu replié, décor d'accroche masqué, galerie en 2 colonnes).
+- Point de rupture principal : **900 px** (menu replié, photo d'accroche en bande, galerie en 2 colonnes). Un second, propre à l'accroche : 684 px, sous lequel le texte remonte dans le fondu de la photo (ajouté le 08/12).
 
 ## Logo et favicon
 
@@ -86,13 +86,15 @@ Règles :
 ### Boutons « feuille »
 Deux coins arrondis en diagonale (haut-droit et bas-gauche), les deux autres droits.
 
-| | Principal | Secondaire (« Commander » de l'en-tête) |
+| | Principal | Secondaire (« Calendrier des saisons », « Demander un devis ») |
 |---|---|---|
 | Taille | 52 px de haut, padding 0 26 px | 44 px, padding 0 20 px |
 | Rayon | `border-radius: 0 26px 0 26px` | `border-radius: 0 22px 0 22px` |
 | Repos | fond pivoine, texte papier, petite feuille (SVG B) après le texte, `gap: 10px` | bord 1 px et texte pivoine, fond transparent |
 | Survol | fond sapin | fond pivoine, texte papier |
 | Focus clavier | contour sapin 2 px, décalé de 4 px | idem |
+
+Le bouton « Commander » de l'en-tête garde la taille et le rayon du secondaire, mais en aplat : fond et bord pivoine, texte papier, survol fond et bord sapin (modifié le 08/12).
 
 ### Liens
 - **Menu** : sapin, sans soulignement, cible de 44 px ; survol pivoine souligné (décalage 6 px).
@@ -116,8 +118,12 @@ Fond papier clair, filet lin, angles droits ; photo 240 px de haut en `object-fi
 
 1. **Lien d'évitement** « Aller au contenu » (masqué, visible au focus) → `#contenu`.
 2. **Bandeau démo** : fond sapin, Karla 13 px papier, centré, padding 9 / 16 px ; texte de `textes.md` § 0, lien « Voir le code » vers https://github.com/FrenchSimon/pistil-et-ronce (`rel="noopener noreferrer"`, nouvel onglet annoncé aux lecteurs d'écran), suivi d'une petite flèche oblique ↗ de 10 px (`aria-hidden`) qui signale que le lien sort du site. Sur mobile, sur deux lignes.
-3. **En-tête** : filet lin en bas, hauteur 92 px ; logo à gauche (lien vers le haut de page) ; à droite le menu (Prestations, Réalisations, Avis, Nous trouver ; `gap: 32px`) puis le bouton secondaire « Commander » → `#contact`. Sous 900 px : liens et bouton masqués, bouton menu 48 × 48 (bord sapin, rayon feuille 24 px, trois traits) qui doit ouvrir un vrai menu (`aria-expanded`) ; le bandeau démo reste visible en haut du menu ouvert.
-4. **Accroche** (`#accroche`) : deux colonnes en `flex-wrap` (texte `flex: 1 1 460px`, max 640 px ; photo `flex: 1 1 360px`, max 600 px), écart `clamp(32px, 7vw, 112px)`. Texte (`textes.md` § 3 ; surtitre « Fleuriste à Nantes » retiré le 25/11, doublon de l'en-tête) : h1, chapeau, boutons (principal « Commander un bouquet » → `#contact`, lien d'action « Voir nos réalisations » → `#realisations`), puis les 3 infos rapides en grille sous un filet lin, chacune avec une petite étiquette (Horaires, Livraison, Boutique). Photo : `accroche-bouquet-kraft.jpg` dans un passe-partout papier clair de 14 px, filet lin, ombre cadre, au format 4:3 de l'original pour ne pas rogner le bouquet (`aspect-ratio: 4 / 3`), image LCP non différée ; légende centrée sous la photo en Cormorant italique 17 sapin doux : « Bouquet de saison » / « papier kraft et raphia » (`textes.md` § 3). Pas de décor derrière l'accroche : le champ fleuri qui reposait sur la ligne de flottaison (à partir de 1166 px) a été retiré le 29/11.
+3. **En-tête** : filet lin en bas, hauteur 92 px ; logo à gauche (lien vers le haut de page) ; à droite le menu (Prestations, Réalisations, Avis, Nous trouver ; `gap: 32px`) puis le bouton « Commander » → `#contact`, taille du secondaire en aplat pivoine (voir Boutons « feuille », modifié le 08/12) ; même bouton dans le menu mobile ouvert. Sous 900 px : liens et bouton masqués, bouton menu 48 × 48 (bord sapin, rayon feuille 24 px, trois traits) qui doit ouvrir un vrai menu (`aria-expanded`) ; le bandeau démo reste visible en haut du menu ouvert.
+4. **Accroche** (`#accroche`) (modifiée le 08/12) : **photo de fond plein cadre**, `accroche-fond-feuillage-bois.jpg` (guirlande d'églantier, de sureau et de graminées sur une table en bois, `docs/photos.md`), décorative (`alt=""`), image LCP non différée, AVIF/WebP de 640 à 2000 px. Texte centré (`textes.md` § 3) : h1, chapeau, boutons (principal « Commander un bouquet » → `#contact`, lien d'action « Voir nos réalisations » → `#realisations`), puis les 3 infos rapides en grille (`auto-fit, minmax(180px, 1fr)`, 760 px au plus) sous un filet lin, chacune avec une petite étiquette (Horaires, Livraison, Boutique). Hauteur `max(640px, min(92svh, 900px))` au moins.
+   - **Bureau (900 px et plus)** : la photo prend toute la largeur, au format de l'original (pas de `object-fit`), son bas se fond dans le papier par un masque (`#000 55 %` → transparent à 85 %), si bien que les infos rapides restent sur un fond uni. Le texte commence sous la guirlande, à la « couronne » : `clamp(236px, 24vw, 346px)` idéalement, bornée par la hauteur d'écran (`clamp(170px, min(24vw, 31svh), 346px)`) pour que le titre et le bouton restent visibles sur les portables peu hauts ; la photo remonte alors de la différence pour garder la guirlande au-dessus du titre. Voile papier derrière le texte : `radial-gradient(ellipse 56% 420px at 50% calc(couronne + 220px), papier 90 % jusqu'à 40 %, puis transparent)`.
+   - **Sous 900 px** : la photo devient une bande en haut de section, `clamp(200px, min(72vw, 42svh), 520px)` de haut, recadrée en haut (`object-fit: cover`, `object-position: 50% 0`), dont les 140 derniers pixels se fondent dans le papier ; pas de voile. Le texte commence 64 px au-dessus du bas de la bande (88 px sous 684 px, valeur la plus haute qui garde le titre au-dessus de 3:1).
+   - Contrastes AA mesurés de 320 × 640 à 1920 × 1080 (titre 3,60:1 au pire, chapeau, lien d'action et étiquettes au-dessus de 4,5:1). Seule limite : sous 600 px de haut environ, le bouton passe sous la ligne de flottaison.
+   - Ancienne version (24/11 au 08/12) : deux colonnes, texte à gauche, photo `accroche-bouquet-kraft.jpg` dans un passe-partout papier clair avec sa légende ; cette photo ne sert plus qu'à l'image de partage.
 5. **Bouquets, mariages et abonnements** (`#prestations`) : h2, puis 4 cartes (bouquets du jour, mariages et événements, abonnements entreprises, livraison locale) avec les photos `prestation-*.jpg`. Section pleine largeur sur fond papier opaque. Sous le prix de chaque carte, un lien d'action pivoine (`textes.md` § 4) vers `#contact`, qui présélectionne l'« Objet » du formulaire (`data-objet`) ; pas de bouton plein, pour respecter la règle d'un seul aplat pivoine par écran.
 6. **Notre façon de faire** : bande papier clair entre deux filets lin ; h2 ; 3 points en puces feuille sur 3 colonnes (`auto-fit, minmax(240px, 1fr)`), le début en gras en Cormorant 600 22 px sur sa propre ligne (« De saison : »), la suite en Karla 17. Section conservée. Sous les 3 points, bouton secondaire « Calendrier des saisons » (`textes.md` § 5) qui ouvre au clic un popover natif, sans script : fenêtre centrée de 440 px au plus, fond papier clair, filet lin, ombre cadre ; titre h3 et bouton ✕ (44 × 44, rayon feuille) ; vrai `<table>` (mois en en-têtes `th scope="col"` avec leur nom complet pour les lecteurs d'écran, fleurs en `th scope="row"` Cormorant 600 18) ; pastilles de 12 px, pivoine pleine = en saison, filet lin = hors saison (10 px et cases de 15 px sous 400 px) ; légende Karla 14 sapin doux. Au survol d'une case (souris uniquement, `@media (hover: hover)`), la ligne et la colonne se teintent de lin, la fleur et le mois passent en pivoine (4,6:1 sur lin), les pastilles vides de la croix en sauge. Repris de la piste 07 « Calendrier des saisons » du canevas.
 7. Séparateur.
@@ -172,3 +178,9 @@ Retirées le 25/11, remplacées par un champ fleuri, lui-même retiré le 29/11 
 - Section « Notre façon de faire » : conservée.
 - Surtitre « Fleuriste à Nantes » et légende de la photo d'accroche : ajoutés à `textes.md` (v1.2).
 - Mot-symbole du logo : vectorisé (`contenu/logo/`).
+
+## Décisions prises (08/12)
+
+- Accroche plus impactante : photo de fond plein cadre, choisie parmi 240 photos Unsplash (14 mises en situation avec le titre). Retenue : la guirlande d'églantier et de sureau, dont le bois libre accueille le texte ; l'églantier est une rose sauvage, cousine de la ronce. Écartées : champs de cosmos, pivoines et roses sur fond clair, très réussis mais moins liés au nom.
+- Légende de la photo d'accroche retirée (`textes.md` v1.13).
+- Bouton « Commander » de l'en-tête en aplat pivoine, exception assumée à la règle d'un seul aplat pivoine par écran.
