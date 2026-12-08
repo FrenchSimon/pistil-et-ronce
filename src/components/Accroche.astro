@@ -176,4 +176,11 @@ const infos = [
       padding-top: calc(var(--haut-photo) - 64px);
     }
   }
+
+  /* Petits écrans : le titre remonte dans le fondu de la photo, le fond ne bouge pas */
+  @media (max-width: 683.98px) {
+    .accroche__texte {
+      padding-top: calc(var(--haut-photo) - 88px);
+    }
+  }
 </style>
