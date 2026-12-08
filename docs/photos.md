@@ -1,6 +1,6 @@
-# Photos — Pistil & Ronce
+# Photos · Pistil & Ronce
 
-> Version 1 — 2026-11-24 · Statut : **validé pour avancer**, validation définitive quand le site sera plus avancé
+> Version 1 · 2026-11-24 · Statut : **validé pour avancer**, validation définitive quand le site sera plus avancé
 > Source : Unsplash uniquement, sous licence Unsplash gratuite. Aucune photo Unsplash+ : toutes viennent de `images.unsplash.com`, pas de `plus.unsplash.com`.
 > Originaux dans `contenu/photos/`, versionnés depuis le 24/11 : 3000 px de large, JPEG qualité 85, téléchargés le 24/11/2026. On les optimise (AVIF/WebP, plusieurs tailles) à l'étape Réalisation.
 > Planche contact des candidats : `contenu/photos/planche.html`. Liste complète : `contenu/photos/candidats.tsv`.
@@ -18,7 +18,7 @@ Lumière naturelle et douce, tons chauds (crème, pêche, vert tendre, terracott
 | Prestation · Bouquets du jour | `prestation-bouquets-du-jour.jpg` | 3000 × 3000 (carré) | Bouquet champêtre (dahlias) dans du kraft, tenu en main | [Matthew Nevins Bell](https://unsplash.com/@matthewnevinsbell) | https://unsplash.com/photos/bouquet-of-flowers-hg0EDH34Nm0 |
 | Prestation · Mariages et événements | `prestation-mariages.jpg` | 3000 × 4500 (portrait) | Fleurs des champs sur une longue table de mariage en bois | [Céline Druguet](https://unsplash.com/@celala) | https://unsplash.com/photos/wildflower-arrangements-on-a-rustic-wedding-table-setting-mE795PNyWr4 |
 | Prestation · Abonnements entreprises | `prestation-abonnements.jpg` | 3000 × 4500 (portrait) | Petit bouquet sur un bureau, chaise verte | [Aleksandra Dementeva](https://unsplash.com/@alexphotogram) | https://unsplash.com/photos/green-chair-at-desk-with-artwork-and-flowers-vsxriGQoCjs |
-| Prestation · Livraison locale | `src/assets/deco/velo-livraison.svg` | 300 × 240 (vectoriel) | Illustration : vélo, panier rempli de fleurs (remplace la photo, 24/11) | Illustration fournie par Simon Dabin pour le projet | — |
+| Prestation · Livraison locale | `src/assets/deco/velo-livraison.svg` | 300 × 240 (vectoriel) | Illustration : vélo, panier rempli de fleurs (remplace la photo, 24/11) | Illustration fournie par Simon Dabin pour le projet | – |
 | Galerie 1 | `galerie-1-printemps.jpg` | 3000 × 4500 (portrait) | Tulipes et renoncules, ruban blanc | [laura novara](https://unsplash.com/@elleenne) | https://unsplash.com/photos/colorful-spring-flower-bouquet-with-ribbon-KBSZ2IuuaLM |
 | Galerie 2 | `galerie-2-mariee.jpg` | 3000 × 4500 (portrait) | Bouquet de mariée, roses pêche et blanches, gypsophile | [Tom The Photographer](https://unsplash.com/@tomthephotographer) | https://unsplash.com/photos/woman-holding-white-and-pink-rose-flower-bouquet-8yPA6ZYq0-s |
 | Galerie 3 | `galerie-3-centre-de-table.jpg` | 3000 × 4625 (portrait) | Centre de table sur un rondin de bois | [David Goldman](https://unsplash.com/@davidjessephoto) | https://unsplash.com/photos/a-vase-filled-with-flowers-sitting-on-top-of-a-table-Mt7q-K3owoM |

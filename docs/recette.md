@@ -1,4 +1,4 @@
-# Recette qualité — Pistil & Ronce
+# Recette qualité · Pistil & Ronce
 
 > Étape 6 de la roadmap. Recette du 25/11/2026 sur le site construit (`npm run build`), servi en local avec les en-têtes de `vercel.json` et la compression Brotli, comme sur Vercel.
 > Outils : axe-core 4, Lighthouse 12, Playwright avec Google Chrome 150. Captures de 320 à 1920 px en local (`.playwright-mcp/recette/`, hors du dépôt).
@@ -55,7 +55,7 @@ Tests du 29/11/2026 dans Chrome 150 avec Playwright, puis dans Firefox à la mai
 | 150 % | 853 × 533 | 960 × 600 | ✅ |
 | 175 % | 731 × 457 | 823 × 514 | ✅ |
 | 200 % | 640 × 400 | 720 × 450 | ✅ |
-| 400 % (WCAG 1.4.10) | 320 × 200 | — | ✅ |
+| 400 % (WCAG 1.4.10) | 320 × 200 | – | ✅ |
 
 - **Mise en page :** sur les 3 pages et à chaque niveau, aucun débordement horizontal, aucun élément qui dépasse, aucune image sans dimensions ; captures relues à 200 et 400 % sans texte coupé ni chevauché.
 - **Ce qui s'ouvre :** à 175, 200 et 400 %, le menu mobile et le calendrier des saisons tiennent dans la fenêtre et défilent ; tous leurs liens s'atteignent au clavier ; Échap les ferme. Le calendrier de date, plus haut que la fenêtre à 400 %, suit le défilement de la page : mois, flèches et jours viennent à l'écran quand ils prennent le focus.
@@ -69,7 +69,7 @@ Mesures du 25/11/2026 sur https://pistil-et-ronce.vercel.app, avec PageSpeed Ins
 | Appareil | Performance | Accessibilité | Bonnes pratiques | SEO | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
 | Mobile (Moto G Power, 4G lente) | 100 | 100 | 100 | 66 (`noindex`) | 1,1 s | 1,1 s | 0 ms | 0 |
-| Bureau | 100 | — | — | — | 0,3 s | 0,4 s | 0 ms | 0,003 |
+| Bureau | 100 | – | – | – | 0,3 s | 0,4 s | 0 ms | 0,003 |
 
 - **securityheaders.com :** A+.
 - **En-têtes HTTP :** identiques à `vercel.json`, `X-Robots-Tag: noindex` compris ; http redirigé vers https (308) ; fichiers `/_astro/` en cache un an (`immutable`).

@@ -1,19 +1,20 @@
-# Textes — Pistil & Ronce (one page)
+# Textes · Pistil & Ronce (one page)
 
-> Version 1.13 — 2026-12-08 · Statut : **validé** (v1.13 : légende de la photo d'accroche retirée, la photo devient un fond décoratif)
-> Version 1.12 — 2026-11-29 · Statut : **validé** (v1.12 : libellés des boutons du carrousel des réalisations)
-> Version 1.11 — 2026-11-25 · Statut : **validé** (v1.11 : titre de l'accroche et titres des prestations et des réalisations, avec les mots-clés du référencement)
-> Version 1.10 — 2026-11-25 · Statut : **validé** (v1.10 : textes des données structurées, § 1)
-> Version 1.9 — 2026-11-25 · Statut : **validé** (v1.9 : textes de la page 404, § 12)
-> Version 1.8 — 2026-11-25 · Statut : **validé** (v1.8 : textes de la page Mentions légales et confidentialité, § 11)
-> Version 1.7 — 2026-11-25 · Statut : **validé** (v1.7 : appels à l'action sur les cartes de prestation, sous la galerie et dans « Nous trouver »)
-> Version 1.6 — 2026-11-24 · Statut : **validé** (v1.6 : messages d'erreur du formulaire et libellés du calendrier de la date)
-> Version 1.5 — 2026-11-24 · Statut : **validé** (v1.5 : temps d'accès confirmé par l'emplacement du repère sur le plan)
-> Version 1.4 — 2026-11-24 · Statut : **validé** (v1.4 : calendrier des saisons ajouté à « Notre façon de faire », repris de la piste 07 de la DA)
-> Version 1.3 — 2026-11-24 · Statut : **validé** (v1.3 : texte alternatif de la photo d'accroche ajouté)
-> Version 1.2 — 2026-11-24 · Statut : **validé** (v1.2 : surtitre et légende de la photo d'accroche ajoutés)
-> Version 1.1 — 2026-11-24 · Statut : **validé** (v1.1 : légendes de la galerie adaptées aux photos)
-> Version 1 — 2026-11-24 · Statut : **validé** (ton, prix, section « Notre façon de faire », avis fictifs signalés)
+> Version 1.14 · 2026-12-08 · Statut : **validé** (v1.14 : tirets quadratins retirés du bandeau, des titres de page et du pied de page)
+> Version 1.13 · 2026-12-08 · Statut : **validé** (v1.13 : légende de la photo d'accroche retirée, la photo devient un fond décoratif)
+> Version 1.12 · 2026-11-29 · Statut : **validé** (v1.12 : libellés des boutons du carrousel des réalisations)
+> Version 1.11 · 2026-11-25 · Statut : **validé** (v1.11 : titre de l'accroche et titres des prestations et des réalisations, avec les mots-clés du référencement)
+> Version 1.10 · 2026-11-25 · Statut : **validé** (v1.10 : textes des données structurées, § 1)
+> Version 1.9 · 2026-11-25 · Statut : **validé** (v1.9 : textes de la page 404, § 12)
+> Version 1.8 · 2026-11-25 · Statut : **validé** (v1.8 : textes de la page Mentions légales et confidentialité, § 11)
+> Version 1.7 · 2026-11-25 · Statut : **validé** (v1.7 : appels à l'action sur les cartes de prestation, sous la galerie et dans « Nous trouver »)
+> Version 1.6 · 2026-11-24 · Statut : **validé** (v1.6 : messages d'erreur du formulaire et libellés du calendrier de la date)
+> Version 1.5 · 2026-11-24 · Statut : **validé** (v1.5 : temps d'accès confirmé par l'emplacement du repère sur le plan)
+> Version 1.4 · 2026-11-24 · Statut : **validé** (v1.4 : calendrier des saisons ajouté à « Notre façon de faire », repris de la piste 07 de la DA)
+> Version 1.3 · 2026-11-24 · Statut : **validé** (v1.3 : texte alternatif de la photo d'accroche ajouté)
+> Version 1.2 · 2026-11-24 · Statut : **validé** (v1.2 : surtitre et légende de la photo d'accroche ajoutés)
+> Version 1.1 · 2026-11-24 · Statut : **validé** (v1.1 : légendes de la galerie adaptées aux photos)
+> Version 1 · 2026-11-24 · Statut : **validé** (ton, prix, section « Notre façon de faire », avis fictifs signalés)
 > Ton : chaleureux, simple, vouvoiement. Phrases courtes. Aucune promesse invérifiable.
 > Tout est fictif : adresse, téléphone, e-mail, avis.
 > - Adresse vérifiée le 24/11/2026 : aucune « rue des Glaneuses » à Nantes (Base Adresse Nationale, OpenStreetMap) ; le nom existe dans d'autres villes.
@@ -23,11 +24,13 @@
 
 ## 0. Bandeau (en haut, toujours visible)
 
-Boutique fictive — Site réalisé par Simon Dabin · [Voir le code](https://github.com/…)
+Boutique fictive · Site réalisé par Simon Dabin · [Voir le code](https://github.com/…)
+
+> v1.14, validé le 08/12/2026 : plus aucun tiret quadratin (règle d'`AGENTS.md`). Bandeau et titres de page : « · » ; pied de page : virgule ; attributions des avis entre parenthèses.
 
 ## 1. Référencement (invisible)
 
-- **Title :** Pistil & Ronce — Fleuriste à Nantes · bouquets, mariages, livraison
+- **Title :** Pistil & Ronce · Fleuriste à Nantes · bouquets, mariages, livraison
 - **Meta description :** Fleuriste artisanale à Nantes. Bouquets du jour de saison, fleurs de mariage et d'événement, abonnements pour entreprises et livraison dans Nantes et alentours.
 - **Données structurées (JSON-LD `Florist`) :** mention « Boutique fictive : site de démonstration réalisé par Simon Dabin. » · gamme de prix « €€ »
 
@@ -72,7 +75,7 @@ Bouton fixé en bas à droite (flèche seule, texte lu par les lecteurs d'écran
 
 **Bouton :** Calendrier des saisons (ouvre une fenêtre au clic)
 
-**Fenêtre — titre :** Calendrier des saisons
+**Fenêtre, titre :** Calendrier des saisons
 
 | Fleur | En saison |
 |---|---|
@@ -106,11 +109,11 @@ Légendes et textes alternatifs (adaptés aux photos le 24/11, voir `photos.md`)
 
 **Titre :** Ils nous ont fait confiance
 
-> « Le bouquet était encore plus beau qu'en photo, et il a tenu presque deux semaines. » — Claire M., bouquet d'anniversaire
+> « Le bouquet était encore plus beau qu'en photo, et il a tenu presque deux semaines. » (Claire M., bouquet d'anniversaire)
 
-> « Elle a compris notre idée dès le premier rendez-vous. Les fleurs du mariage étaient parfaites. » — Julien et Sarah, mariage en juin
+> « Elle a compris notre idée dès le premier rendez-vous. Les fleurs du mariage étaient parfaites. » (Julien et Sarah, mariage en juin)
 
-> « Nos clients nous parlent des fleurs de l'accueil chaque semaine. » — Cabinet d'architectes, abonnement entreprise
+> « Nos clients nous parlent des fleurs de l'accueil chaque semaine. » (Cabinet d'architectes, abonnement entreprise)
 
 Mention sous les avis : *Avis fictifs (démo).*
 
@@ -164,13 +167,13 @@ Message après envoi : *Démo : ce message n'a pas été envoyé. Sur un vrai si
 
 Pistil & Ronce · Fleuriste à Nantes · Mentions légales · Confidentialité
 Réseaux sociaux (icônes sans lien, suivies de « fictifs » ; noms lus par les lecteurs d'écran) : Instagram (fictif) · Facebook (fictif) · Pinterest (fictif)
-Site réalisé par Simon Dabin — boutique fictive.
+Site réalisé par Simon Dabin, boutique fictive.
 
 ## 11. Mentions légales et confidentialité (page `/mentions-legales/`)
 
 > Proposé le 24/11/2026 · Statut : **validé le 25/11/2026**. Éditeur : vrai nom de Simon Dabin, commune seule (pas d'adresse personnelle), contact par GitHub. Adresse de Vercel relevée dans ses documents légaux le 24/11/2026.
 
-- **Title :** Mentions légales et confidentialité — Pistil & Ronce (démo)
+- **Title :** Mentions légales et confidentialité · Pistil & Ronce (démo)
 - **Meta description :** Éditeur, hébergeur et crédits du site de démonstration Pistil & Ronce, boutique fictive. Aucune donnée collectée, aucun cookie.
 
 **Titre :** Mentions légales et confidentialité
@@ -212,7 +215,7 @@ Site réalisé par Simon Dabin — boutique fictive.
 
 > Proposé le 25/11/2026 · Statut : **validé le 25/11/2026** (texte repris de la maquette de Simon, avec l'illustration `src/assets/deco/fleur-fanee.svg`).
 
-- **Title :** Page introuvable — Pistil & Ronce (démo)
+- **Title :** Page introuvable · Pistil & Ronce (démo)
 - **Meta description :** Cette page n'existe pas sur le site de démonstration Pistil & Ronce, boutique fictive à Nantes.
 
 **Surtitre :** Erreur 404
