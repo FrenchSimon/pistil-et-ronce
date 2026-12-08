@@ -124,7 +124,7 @@ for (const page of pages) {
   // Texte du bandeau sans balises : « Voir le <span>code</span> » doit se lire « Voir le code ».
   const bandeau = (html.match(/<[a-z]+ class="bandeau-demo[\s\S]*?<\/p>/)?.[0] ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
   if (!bandeau.includes('Boutique fictive') || !bandeau.includes('Voir le code')) {
-    signaler(page, 'bandeau « Boutique fictive — … Voir le code » absent ou incomplet');
+    signaler(page, 'bandeau « Boutique fictive · … Voir le code » absent ou incomplet');
   }
 
   // Liens vers la page courante : aria-current="page" attendu (obligatoire dans l'en-tête et les menus).

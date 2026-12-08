@@ -12,7 +12,7 @@ Si la validation est partielle (« ok, mais change X »), ne pas clôturer : fai
 ## 1. Textes (`docs/textes.md`), seulement si des textes ont été ajoutés ou modifiés
 
 - En-tête : ajouter, **au-dessus** des versions précédentes, une ligne
-  `> Version 1.N+1 — AAAA-MM-JJ · Statut : **validé** (v1.N+1 : <résumé en quelques mots>)`.
+  `> Version 1.N+1 · AAAA-MM-JJ · Statut : **validé** (v1.N+1 : <résumé en quelques mots>)`.
 - Sous la section concernée, une note : `> v1.N+1, validé le JJ/MM/AAAA : <ce qui a été décidé>.`
 - Reprendre **mot pour mot** les textes validés dans la conversation. Ne rien reformuler.
 
