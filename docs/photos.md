@@ -13,7 +13,8 @@ Lumière naturelle et douce, tons chauds (crème, pêche, vert tendre, terracott
 
 | Emplacement | Fichier | Dimensions | Contenu | Auteur | Photo Unsplash |
 |---|---|---|---|---|---|
-| Accroche + image Open Graph | `accroche-bouquet-kraft.jpg` | 3000 × 2250 (paysage) | Bouquet de roses anciennes et de bleuets sur papier kraft | [William Warby](https://unsplash.com/@wwarby) | https://unsplash.com/photos/a-bouquet-of-flowers-sitting-on-a-table-PL3VrlEDqTM |
+| Accroche, fond plein cadre (08/12) | `accroche-fond-feuillage-bois.jpg` | 3000 × 1879 (paysage) | Guirlande d'églantier, de sureau et de graminées sur une table en bois | [Annie Spratt](https://unsplash.com/@anniespratt) | https://unsplash.com/photos/OWq8w3BYMFY |
+| Image Open Graph (accroche jusqu'au 08/12) | `accroche-bouquet-kraft.jpg` | 3000 × 2250 (paysage) | Bouquet de roses anciennes et de bleuets sur papier kraft | [William Warby](https://unsplash.com/@wwarby) | https://unsplash.com/photos/a-bouquet-of-flowers-sitting-on-a-table-PL3VrlEDqTM |
 | Prestation · Bouquets du jour | `prestation-bouquets-du-jour.jpg` | 3000 × 3000 (carré) | Bouquet champêtre (dahlias) dans du kraft, tenu en main | [Matthew Nevins Bell](https://unsplash.com/@matthewnevinsbell) | https://unsplash.com/photos/bouquet-of-flowers-hg0EDH34Nm0 |
 | Prestation · Mariages et événements | `prestation-mariages.jpg` | 3000 × 4500 (portrait) | Fleurs des champs sur une longue table de mariage en bois | [Céline Druguet](https://unsplash.com/@celala) | https://unsplash.com/photos/wildflower-arrangements-on-a-rustic-wedding-table-setting-mE795PNyWr4 |
 | Prestation · Abonnements entreprises | `prestation-abonnements.jpg` | 3000 × 4500 (portrait) | Petit bouquet sur un bureau, chaise verte | [Aleksandra Dementeva](https://unsplash.com/@alexphotogram) | https://unsplash.com/photos/green-chair-at-desk-with-artwork-and-flowers-vsxriGQoCjs |
@@ -35,6 +36,10 @@ Les textes alternatifs de la galerie sont dans `textes.md` (section 6, v1.1).
 - Livraison : pas de photo, les trois autres cartes de prestation suffisent (remplacée ensuite par l'illustration du vélo fleuri).
 - Étalonnage commun : pour harmoniser la lumière et les fonds (blanc froid, bois orangé, mur vert), les 12 photos reçoivent le même traitement léger (saturation 92 %, bleus atténués, noirs levés), choisi sur une planche de comparaison de 4 pistes. Les originaux restent dans `contenu/photos/` ; `npm run photos` écrit les versions étalonnées dans `src/assets/photos/`, que le site utilise. La licence Unsplash autorise ces modifications.
 - Textes alternatifs de la galerie : adaptés à ce que montrent les photos, puis validés.
+
+## Décision du 08/12
+
+- Accroche plus impactante : la photo encadrée laisse place à une photo de fond plein cadre, choisie parmi 240 candidates Unsplash (paysage, licence gratuite). Retenue : la guirlande d'églantier et de sureau d'Annie Spratt, dont le bois libre en bas accueille le texte. L'églantier est une rose sauvage, cousine de la ronce. Même étalonnage que les autres photos (`npm run photos`). L'image Open Graph reste le bouquet sur kraft.
 
 ## Écartées (visuellement)
 
