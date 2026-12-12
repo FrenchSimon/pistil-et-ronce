@@ -1,8 +1,12 @@
 ---
 import FeuilleBouton from './FeuilleBouton.astro';
+import { contenus, telephone } from '../scripts/sanity';
+import { typo } from '../scripts/typo';
 
-/* Textes de docs/textes.md § 9. Le formulaire n'envoie rien : voir le script en bas de page. */
+/* Le formulaire n'envoie rien : voir le script en bas de page.
+   Mêmes objets que dans Sanity (studio/schemas/prestations.ts). */
 const objets = ['Bouquet', 'Mariage ou événement', 'Abonnement entreprise', 'Autre'];
+const { contact, boutique } = await contenus();
 
 /* En-têtes du calendrier : abréviation affichée, nom complet lu par les lecteurs d'écran */
 const joursSemaine = [
@@ -19,25 +23,22 @@ const joursSemaine = [
 <section id="contact" class="contact" aria-labelledby="contact-titre">
   <div class="conteneur contact__colonnes">
     <div class="contact__infos">
-      <h2 id="contact-titre">Une envie de fleurs&nbsp;?</h2>
-      <p class="contact__texte">
-        Pour une commande, un mariage ou un abonnement, écrivez-nous ou appelez la boutique. Nous
-        répondons sous 24&nbsp;h.
-      </p>
+      <h2 id="contact-titre">{typo(contact.titre)}</h2>
+      <p class="contact__texte">{typo(contact.texte)}</p>
 
       <dl class="coordonnees">
         <div>
           <dt class="etiquette">Téléphone</dt>
-          <dd><a class="coordonnees__lien" href="tel:+33261912407">02&nbsp;61&nbsp;91&nbsp;24&nbsp;07</a></dd>
+          <dd><a class="coordonnees__lien" href={telephone.lien(boutique.telephone)}>{telephone.affiche(boutique.telephone)}</a></dd>
         </div>
         <div>
           <dt class="etiquette">E-mail</dt>
           {/* Adresse fictive : texte simple, jamais de lien mailto: */}
-          <dd><span class="coordonnees__fictif">bonjour@pistil-et-ronce.fr</span> <span class="etiquette-fictif">fictif</span></dd>
+          <dd><span class="coordonnees__fictif">{boutique.email}</span> <span class="etiquette-fictif">fictif</span></dd>
         </div>
         <div>
           <dt class="etiquette">Instagram</dt>
-          <dd><span class="coordonnees__fictif">@pistiletronce</span> <span class="etiquette-fictif">fictif</span></dd>
+          <dd><span class="coordonnees__fictif">{boutique.instagram}</span> <span class="etiquette-fictif">fictif</span></dd>
         </div>
       </dl>
     </div>

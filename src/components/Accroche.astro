@@ -1,20 +1,20 @@
 ---
 import { Picture } from 'astro:assets';
-import fond from '../assets/photos/accroche-fond-feuillage-bois.jpg';
 import FeuilleBouton from './FeuilleBouton.astro';
+import { contenus } from '../scripts/sanity';
+import { typo } from '../scripts/typo';
 
-const infos = [
-  { etiquette: 'Horaires', texte: 'Ouvert du mardi au dimanche matin' },
-  { etiquette: 'Livraison', texte: 'Livraison dans Nantes et alentours' },
-  { etiquette: 'Boutique', texte: '2 rue des Glaneuses, Nantes' },
-];
+const { titre, titreSuite, chapeau, photo, infos } = (await contenus()).accroche;
 ---
 
 <section id="accroche" class="accroche" aria-labelledby="accroche-titre">
   <Picture
     class="accroche__fond"
-    src={fond}
+    src={photo.url}
+    width={photo.largeur}
+    height={photo.hauteur}
     formats={['avif', 'webp']}
+    fallbackFormat="jpg"
     widths={[640, 960, 1280, 1600, 2000]}
     sizes="(min-width: 900px) 100vw, calc(116vw + 150px)"
     alt=""
@@ -23,12 +23,9 @@ const infos = [
 
   <div class="accroche__texte conteneur">
     <h1 id="accroche-titre" class="accroche__titre">
-      Fleuriste à Nantes, <em>des fleurs de saison cueillies près de chez vous</em>
+      {typo(titre)} <em>{typo(titreSuite)}</em>
     </h1>
-    <p class="accroche__chapeau">
-      Pistil &amp; Ronce compose à Nantes des bouquets libres et champêtres, avec des fleurs
-      choisies chaque semaine chez des producteurs de la région.
-    </p>
+    <p class="accroche__chapeau">{typo(chapeau)}</p>
 
     <div class="accroche__actions">
       <a class="bouton-principal" href="#contact">
@@ -42,7 +39,7 @@ const infos = [
       {infos.map(({ etiquette, texte }) => (
         <div>
           <dt class="etiquette">{etiquette}</dt>
-          <dd>{texte}</dd>
+          <dd>{typo(texte)}</dd>
         </div>
       ))}
     </dl>
