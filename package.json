@@ -18,6 +18,7 @@
     "controler": "node scripts/controler.mjs"
   },
   "dependencies": {
+    "@sanity/client": "8.18.0",
     "astro": "7.4.13"
   },
   "devDependencies": {
