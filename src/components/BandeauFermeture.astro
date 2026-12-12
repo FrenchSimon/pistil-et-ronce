@@ -1,0 +1,47 @@
+---
+import { contenus } from '../scripts/sanity';
+import { typo } from '../scripts/typo';
+
+/* Fermeture exceptionnelle, saisie dans Sanity. Écrit dans la page tant que la date
+   de fin n'est pas passée ; le script l'affiche entre le début et la fin, selon la
+   date du jour à Nantes, sans attendre une reconstruction du site. */
+const { active, message, debut, fin } = (await contenus()).fermeture;
+
+const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+const ecrit = active && fin >= aujourdhui;
+---
+
+{ecrit && (
+  <p class="bandeau-fermeture" data-debut={debut} data-fin={fin} hidden={debut > aujourdhui}>
+    <strong>Fermeture exceptionnelle&nbsp;:</strong> {typo(message)}
+  </p>
+)}
+
+<script>
+  const bandeau = document.querySelector<HTMLElement>('.bandeau-fermeture');
+  if (bandeau) {
+    const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+    const { debut = '', fin = '' } = bandeau.dataset;
+    bandeau.hidden = aujourdhui < debut || aujourdhui > fin;
+  }
+</script>
+
+<style>
+  .bandeau-fermeture {
+    padding: 10px var(--marge-laterale);
+    background: var(--lin);
+    color: var(--sapin);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .bandeau-fermeture[hidden] {
+    display: none;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+</style>
