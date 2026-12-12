@@ -10,7 +10,7 @@ export const accroche = defineType({
       'titre',
       'Titre, début',
       40,
-      'Premier mot du site, lu en priorité par Google : gardez « Fleuriste à Nantes ».',
+      'Premier mot du site, lu en priorité par Google : gardez « Fleuriste à Nantes ».',
     ),
     ligne('titreSuite', 'Titre, suite (en italique)', 70),
     paragraphe('chapeau', 'Texte sous le titre', 200, AIDE_TYPO),
@@ -19,7 +19,7 @@ export const accroche = defineType({
       title: 'Photo de fond',
       type: 'image',
       description:
-        "Photo en largeur, d'au moins 2 000 pixels de large. Le titre est posé dessus : préférez un feuillage clair ou un fond uni.",
+        "Photo en largeur, d'au moins 2 000 pixels de large. Le titre est posé dessus : préférez un feuillage clair ou un fond uni.",
       validation: (regle) => regle.required(),
     }),
     defineField({

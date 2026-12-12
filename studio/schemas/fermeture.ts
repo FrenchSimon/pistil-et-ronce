@@ -5,13 +5,13 @@ export const fermeture = defineType({
   name: 'fermeture',
   title: 'Fermeture exceptionnelle',
   type: 'document',
-  description:
-    'Un bandeau en haut du site, pour des congés ou un jour férié. Il apparaît à la date de début et disparaît le lendemain de la date de fin.',
   fields: [
     defineField({
       name: 'active',
       title: 'Afficher le bandeau',
       type: 'boolean',
+      description:
+        'Un bandeau en haut du site, pour des congés ou un jour férié. Il apparaît à la date de début et disparaît tout seul après la date de fin.',
       initialValue: false,
     }),
     paragraphe('message', 'Message', 140, AIDE_TYPO),

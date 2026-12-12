@@ -19,7 +19,7 @@ const heure = (name: string, title: string) =>
     title,
     type: 'string',
     description: 'Sur 24 heures, par exemple 09:30 ou 19:00.',
-    validation: (regle) => regle.required().regex(HEURE).error('Format attendu : 09:30.'),
+    validation: (regle) => regle.required().regex(HEURE).error('Format attendu : 09:30.'),
   });
 
 /* Coordonnées et horaires : affichés dans plusieurs sections et transmis à Google. */
@@ -39,9 +39,9 @@ export const boutique = defineType({
       name: 'telephone',
       title: 'Téléphone',
       type: 'string',
-      description: 'Dix chiffres groupés par deux : 02 61 91 24 07.',
+      description: 'Dix chiffres groupés par deux : 02 61 91 24 07.',
       validation: (regle) =>
-        regle.required().regex(/^0\d( \d\d){4}$/).error('Format attendu : 02 61 91 24 07.'),
+        regle.required().regex(/^0\d( \d\d){4}$/).error('Format attendu : 02 61 91 24 07.'),
     }),
     defineField({
       name: 'email',
@@ -56,7 +56,7 @@ export const boutique = defineType({
       title: 'Horaires',
       type: 'array',
       group: 'horaires',
-      description: 'Une ligne par jour ou groupe de jours. Sans plage horaire, la ligne affiche « Fermé ».',
+      description: 'Une ligne par jour ou groupe de jours. Sans plage horaire, la ligne affiche « Fermé ».',
       validation: (regle) => regle.required().min(1).max(7),
       of: [
         defineArrayMember({
@@ -64,12 +64,12 @@ export const boutique = defineType({
           name: 'ligneHoraires',
           title: 'Ligne',
           fields: [
-            ligne('libelle', 'Jours affichés', 24, 'Par exemple « Mardi – vendredi ».'),
+            ligne('libelle', 'Jours affichés', 24, 'Par exemple « Mardi – vendredi ».'),
             defineField({
               name: 'jours',
               title: 'Jours concernés',
               type: 'array',
-              description: 'Cochez chaque jour : Google en a besoin pour afficher vos horaires.',
+              description: 'Cochez chaque jour : Google en a besoin pour afficher vos horaires.',
               of: [{ type: 'string' }],
               options: { list: JOURS, layout: 'grid' },
               validation: (regle) => regle.required().min(1).error('Cochez au moins un jour.'),
@@ -78,7 +78,7 @@ export const boutique = defineType({
               name: 'plages',
               title: 'Plages d’ouverture',
               type: 'array',
-              description: 'Deux plages pour une pause à midi. Aucune plage : fermé.',
+              description: 'Deux plages pour une pause à midi. Aucune plage : fermé.',
               validation: (regle) => regle.max(3),
               of: [
                 defineArrayMember({

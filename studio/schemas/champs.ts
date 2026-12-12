@@ -4,7 +4,7 @@ import { defineField } from 'sanity';
    au-delà, le texte déborderait de sa carte ou de sa ligne. */
 
 export const AIDE_TYPO =
-  'Tapez des espaces normales : les espaces insécables (avant « ? », « : », « € »…) sont ajoutées sur le site.';
+  'Tapez des espaces normales : les espaces insécables (avant « ? », « : », « € »…) sont ajoutées sur le site.';
 
 /** Texte d'une ligne, obligatoire, limité à `max` caractères. */
 export const ligne = (name: string, title: string, max: number, description?: string) =>
@@ -31,4 +31,4 @@ export const paragraphe = (name: string, title: string, max: number, description
 export const titreSection = (max = 60, description?: string) =>
   ligne('titre', 'Titre de la section', max, description);
 
-export const AIDE_SEO = 'Google lit ce titre : gardez le nom de vos prestations.';
+export const AIDE_SEO = 'Google lit ce titre : gardez le nom de vos prestations.';

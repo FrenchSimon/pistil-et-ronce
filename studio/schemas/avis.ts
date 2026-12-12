@@ -19,9 +19,9 @@ export const avis = defineType({
           name: 'unAvis',
           title: 'Avis',
           fields: [
-            paragraphe('citation', 'Avis', 160, `Sans guillemets : ils sont ajoutés sur le site. ${AIDE_TYPO}`),
+            paragraphe('citation', 'Avis', 160, `Sans guillemets : ils sont ajoutés sur le site. ${AIDE_TYPO}`),
             ligne('auteur', 'Auteur', 30, 'Prénom et initiale, ou nom de l’entreprise.'),
-            ligne('contexte', 'Occasion', 30, 'Par exemple « mariage en juin ».'),
+            ligne('contexte', 'Occasion', 30, 'Par exemple « mariage en juin ».'),
           ],
           preview: { select: { title: 'auteur', subtitle: 'citation' } },
         }),

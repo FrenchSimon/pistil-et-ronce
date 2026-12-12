@@ -23,7 +23,7 @@ export const prestations = defineType({
           fields: [
             ligne('titre', 'Titre', 40),
             paragraphe('texte', 'Description', 160, AIDE_TYPO),
-            ligne('prix', 'Prix', 40, 'Par exemple « à partir de 30 € » ou « sur devis ».'),
+            ligne('prix', 'Prix', 40, 'Par exemple « à partir de 30 € » ou « sur devis ».'),
             defineField({
               name: 'photo',
               title: 'Photo (facultative)',

@@ -50,7 +50,7 @@ export const realisations = defineType({
               'legende',
               'Légende',
               110,
-              'Décrivez ce qu’on voit : la légende est aussi lue aux personnes aveugles.',
+              'Décrivez ce qu’on voit : la légende est aussi lue aux personnes aveugles.',
             ),
             defineField({
               name: 'large',
@@ -62,7 +62,7 @@ export const realisations = defineType({
                 regle.custom((large, contexte) => {
                   const parent = contexte.parent as PhotoGalerie | undefined;
                   if (!large || !parent?.photo?.asset?._ref) return true;
-                  return enLargeur(parent.photo.asset._ref) || 'Cette photo est en hauteur : elle serait coupée.';
+                  return enLargeur(parent.photo.asset._ref) || 'Cette photo est en hauteur : elle serait coupée.';
                 }),
             }),
           ],
@@ -70,7 +70,7 @@ export const realisations = defineType({
         }),
       ],
     }),
-    ligne('appel', 'Phrase au-dessus du bouton « Demander un devis »', 80, AIDE_TYPO),
+    ligne('appel', 'Phrase au-dessus du bouton « Demander un devis »', 80, AIDE_TYPO),
   ],
   preview: { prepare: () => ({ title: 'Réalisations' }) },
 });
