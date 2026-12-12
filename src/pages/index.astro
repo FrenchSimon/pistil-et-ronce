@@ -9,14 +9,16 @@ import NousTrouver from '../components/NousTrouver.astro';
 import Separateur from '../components/Separateur.astro';
 import Contact from '../components/Contact.astro';
 import { imagePartage } from '../scripts/partage';
+import { contenus, telephone } from '../scripts/sanity';
 
 const title = 'Pistil & Ronce · Fleuriste à Nantes · bouquets, mariages, livraison';
 const description =
   "Fleuriste artisanale à Nantes. Bouquets du jour de saison, fleurs de mariage et d'événement, abonnements pour entreprises et livraison dans Nantes et alentours.";
 
 const site = Astro.site ?? Astro.url;
+const { boutique } = await contenus();
 
-/* Données structurées schema.org : uniquement les infos fictives de docs/textes.md.
+/* Données structurées schema.org : uniquement les infos fictives saisies dans Sanity.
    Ni e-mail, ni réseaux sociaux, ni coordonnées GPS : rien qui renvoie à un vrai lieu ou compte. */
 const fleuriste = {
   '@context': 'https://schema.org',
@@ -27,27 +29,25 @@ const fleuriste = {
   disambiguatingDescription: 'Boutique fictive : site de démonstration réalisé par Simon Dabin.',
   url: new URL('/', site).href,
   image: new URL(imagePartage.src, site).href,
-  telephone: '+33 2 61 91 24 07',
+  telephone: telephone.international(boutique.telephone),
   priceRange: '€€',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '2 rue des Glaneuses',
-    postalCode: '44000',
-    addressLocality: 'Nantes',
+    streetAddress: boutique.rue,
+    postalCode: boutique.codePostal,
+    addressLocality: boutique.ville,
     addressCountry: 'FR',
   },
   areaServed: { '@type': 'City', name: 'Nantes' },
-  openingHoursSpecification: [
-    { days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:30', closes: '13:00' },
-    { days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '14:30', closes: '19:00' },
-    { days: ['Saturday'], opens: '09:00', closes: '19:00' },
-    { days: ['Sunday'], opens: '09:00', closes: '13:00' },
-  ].map(({ days, opens, closes }) => ({
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: days.map((jour) => `https://schema.org/${jour}`),
-    opens,
-    closes,
-  })),
+  /* Une entrée par plage ; les jours fermés n'en ont pas */
+  openingHoursSpecification: boutique.horaires.flatMap(({ jours, plages }) =>
+    (plages ?? []).map(({ ouverture, fermeture }) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: jours.map((jour) => `https://schema.org/${jour}`),
+      opens: ouverture,
+      closes: fermeture,
+    })),
+  ),
 };
 
 /* « < » échappé : le JSON ne peut pas fermer la balise script. */

@@ -1,71 +1,25 @@
 ---
 import { Picture } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import bouquets from '../assets/photos/prestation-bouquets-du-jour.jpg';
-import mariages from '../assets/photos/prestation-mariages.jpg';
-import abonnements from '../assets/photos/prestation-abonnements.jpg';
 import Velo from '../assets/deco/velo-livraison.svg';
+import { contenus } from '../scripts/sanity';
+import { typo } from '../scripts/typo';
 
-interface Prestation {
-  titre: string;
-  texte: string;
-  prix: string;
-  photo?: ImageMetadata;
-  /* Appel à l'action vers le formulaire, avec l'« Objet » à présélectionner */
-  action: string;
-  objet: string;
-}
-
-const prestations: Prestation[] = [
-  {
-    titre: 'Bouquets du jour',
-    texte:
-      'Composés chaque matin selon les arrivages. À emporter en boutique ou à commander la veille.',
-    prix: 'à partir de 30\u00a0€',
-    action: 'Commander un bouquet',
-    objet: 'Bouquet',
-    photo: bouquets,
-  },
-  {
-    titre: 'Mariages et événements',
-    texte:
-      'Bouquet de la mariée, boutonnières, centres de table, arche. On se rencontre pour imaginer ensemble votre décor.',
-    prix: 'sur devis',
-    action: 'Demander un devis',
-    objet: 'Mariage ou événement',
-    photo: mariages,
-  },
-  {
-    titre: 'Abonnements entreprises',
-    texte:
-      "Des fleurs fraîches à l'accueil ou en salle de réunion, renouvelées chaque semaine ou toutes les deux semaines.",
-    prix: 'à partir de 25\u00a0€\u00a0/ semaine',
-    action: 'Demander un devis',
-    objet: 'Abonnement entreprise',
-    photo: abonnements,
-  },
-  {
-    titre: 'Livraison locale',
-    texte:
-      'Livraison du mardi au samedi dans Nantes et les communes voisines, avec un mot écrit à la main.',
-    prix: 'à partir de 8\u00a0€',
-    action: 'Faire livrer des fleurs',
-    objet: 'Bouquet',
-  },
-];
+/* Chaque carte mène au formulaire, avec son « Objet » présélectionné */
+const { titre: titreSection, liste: prestations } = (await contenus()).prestations;
 ---
 
 <section id="prestations" class="prestations" aria-labelledby="prestations-titre">
   <div class="conteneur">
-    <h2 id="prestations-titre">Bouquets, mariages et abonnements</h2>
+    <h2 id="prestations-titre">{typo(titreSection)}</h2>
 
     <ul class="prestations__grille liste-nue">
       {prestations.map(({ titre, texte, prix, photo, action, objet }) => (
         <li class="carte">
           {photo ? (
             <Picture
-              src={photo}
+              src={photo.url}
               formats={['avif', 'webp']}
+              fallbackFormat="jpg"
               widths={[320, 480, 640, 960]}
               sizes="(min-width: 1440px) 310px, (min-width: 1150px) calc((100vw - 232px) / 4), (min-width: 600px) calc((100vw - 120px) / 2), calc(100vw - 40px)"
               width={960}
@@ -80,10 +34,10 @@ const prestations: Prestation[] = [
             </div>
           )}
           <div class="carte__corps">
-            <h3>{titre}</h3>
-            <p>{texte}</p>
-            <p class="carte__prix etiquette">{prix}</p>
-            <a class="lien-action carte__action" href="#contact" data-objet={objet}>{action}</a>
+            <h3>{typo(titre)}</h3>
+            <p>{typo(texte)}</p>
+            <p class="carte__prix etiquette">{typo(prix)}</p>
+            <a class="lien-action carte__action" href="#contact" data-objet={objet}>{typo(action)}</a>
           </div>
         </li>
       ))}

@@ -110,19 +110,40 @@ Objectif : **aucune maintenance une fois en ligne**, en dehors de corrections de
 - **Node 24 plutôt que 22 :** support jusqu'en avril 2028, contre avril 2027 pour Node 22. Vercel retire les versions de Node arrivées en fin de vie. Après cette date, une nouvelle construction échouerait, mais **le déploiement déjà en ligne continue d'être servi** : le problème ne se pose que si on corrige un bug plus tard.
 - **Plan B pour une correction tardive :** si la construction sur Vercel n'est plus possible, on construit en local et on envoie le dossier `dist/` déjà prêt (`vercel deploy --prebuilt`). La seule chose à changer serait alors la version de Node dans `package.json`.
 - **Ce qui reste hors du code :** le nom de domaine, s'il y en a un (à renouveler), et le compte Vercel.
-- **Lisibilité, pour corriger vite :** un composant par section, les variables de la DA dans un seul fichier, les textes dans les composants.
+- **Lisibilité, pour corriger vite :** un composant par section, les variables de la DA dans un seul fichier. Les textes et les photos des sections sont dans Sanity depuis le 12/12 (voir plus bas).
 
 ### Si le site grandit
 
 | Évolution | Ce que permet Astro | Effort |
 |---|---|---|
 | Plusieurs pages (une page par prestation, blog, actualités) | Un fichier par page dans `src/pages/`, et des collections de contenu (Markdown typé) pour les articles | Faible, sans changer de stack |
-| Textes modifiables par le client | Un CMS « headless » branché sur les collections (par exemple Decap, qui stocke dans Git, ou un CMS hébergé) | Moyen. Sort du cadre « sans CMS » de l'offre one page : ce serait une autre offre |
+| Textes modifiables par le client | **Fait le 12/12 avec Sanity** (voir « Contenus dans Sanity ») | Compris dans l'offre depuis le 12/12 |
 | Vrai formulaire de contact | Passage en rendu hybride : les pages restent statiques, une seule route s'exécute côté serveur (adaptateur `@astrojs/vercel`, actions d'Astro), avec envoi par un service d'e-mail | Faible à moyen |
 | Paiement de quelques produits (bouquets, abonnements) | Stripe Checkout : une route serveur crée la session de paiement, le client paie sur la page hébergée par Stripe. Aucune donnée bancaire ne passe par le site, la CSP reste stricte, la clé secrète vit dans les variables d'environnement de Vercel | Moyen |
 | Vraie boutique (stock, livraisons, comptes clients, factures) | Astro peut servir de vitrine devant une solution e-commerce (Shopify en mode headless, par exemple), mais il ne doit pas la remplacer | Élevé. Pour une petite boutique, une solution e-commerce clé en main est souvent plus raisonnable qu'un développement sur mesure |
 
 Le point fort : on passe du statique au rendu hybride page par page, sans réécrire le site. Eleventy, lui, n'a pas de rendu serveur intégré et demanderait de bâtir l'API à côté. Avec HTML + Vite, tout serait à construire.
+
+## Contenus dans Sanity (évolution du 12/12)
+
+Le client modifie lui-même ses textes, horaires, prix, photos et avis dans un espace d'édition en français ; la mise en page reste verrouillée dans le code.
+
+| Point | Choix |
+|---|---|
+| Espace d'édition | Sanity Studio 7.0.0 dans `studio/` (paquet séparé, avec son propre `package-lock.json`), en ligne sur https://pistil-et-ronce.sanity.studio, version figée (`autoUpdates: false`). Un document par section, sans création ni suppression ; limites de longueur et aides en mots simples ; interface en français (`@sanity/locale-fr-fr`) |
+| Lecture | `@sanity/client` 8.18.0, une seule requête à la construction (`src/scripts/sanity.ts`), contenus publiés seulement, sans CDN pour avoir la dernière version. **Les visiteurs n'appellent jamais Sanity** : CSP inchangée |
+| Secrets | Aucun : le jeu de données `production` est public en lecture (offre gratuite). Il ne doit contenir que ce qui est publié sur le site |
+| Photos | Téléchargées depuis `cdn.sanity.io` à la construction, puis traitées par Astro comme avant (AVIF, WebP, JPEG de secours, plusieurs tailles), servies par le site |
+| Typographie | Le client tape des espaces normales ; `src/scripts/typo.ts` pose les espaces insécables (avant « ? : ; ! », entre un nombre et son unité) |
+| Horaires | Saisis en plages (`09:30`, `13:00`) : le site en tire l'affichage (« 9 h 30 – 13 h ») et les données schema.org |
+| Republication | Webhook Sanity (publication d'une section) vers un crochet de déploiement Vercel sur `main` : le site est reconstruit en une à deux minutes |
+| Panne de Sanity | La construction échoue ; Vercel garde la version en ligne |
+| Bandeau de fermeture | Saisi dans Sanity, écrit dans la page tant que la date de fin n'est pas passée, affiché par un petit script entre les deux dates (heure de Paris), sans reconstruction |
+| Contenu de départ | `studio/scripts/importer.ts` (textes de `docs/textes.md` et photos de `src/assets/photos/`), lancé avec la connexion de l'outil Sanity, sans jeton |
+
+**Ce qui change pour la maintenance :** le site servi reste figé et sans dépendance. La construction, elle, dépend maintenant de Sanity : si Sanity change ses conditions ou ferme l'offre gratuite, le site en ligne continue d'être servi, mais une nouvelle publication échoue. Solution de repli : exporter le jeu de données (`sanity dataset export`) et revenir à des contenus dans le code, ou passer à Decap CMS.
+
+**Audit :** `npm audit` signale des failles hautes dans l'outil en ligne de commande de Sanity (`tar`, `js-yaml`, `smol-toml`), utilisé seulement sur la machine de développement ; rien n'est servi aux visiteurs ni à l'espace d'édition en ligne.
 
 ## Hébergement
 

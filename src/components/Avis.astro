@@ -1,35 +1,16 @@
 ---
 import FlecheSortante from './FlecheSortante.astro';
 
-interface Avis {
-  citation: string;
-  auteur: string;
-  contexte: string;
-}
+import { contenus } from '../scripts/sanity';
+import { typo } from '../scripts/typo';
 
-/* Textes de docs/textes.md § 7 ; le guillemet ouvrant est dessiné en décor */
-const avis: Avis[] = [
-  {
-    citation: "Le bouquet était encore plus beau qu'en photo, et il a tenu presque deux semaines.",
-    auteur: 'Claire M.',
-    contexte: "bouquet d'anniversaire",
-  },
-  {
-    citation: 'Elle a compris notre idée dès le premier rendez-vous. Les fleurs du mariage étaient parfaites.',
-    auteur: 'Julien et Sarah',
-    contexte: 'mariage en juin',
-  },
-  {
-    citation: "Nos clients nous parlent des fleurs de l'accueil chaque semaine.",
-    auteur: "Cabinet d'architectes",
-    contexte: 'abonnement entreprise',
-  },
-];
+/* Le guillemet ouvrant est dessiné en décor */
+const { titre, liste: avis } = (await contenus()).avis;
 ---
 
 <section id="avis" class="avis" aria-labelledby="avis-titre">
   <div class="conteneur">
-    <h2 id="avis-titre">Ils nous ont fait confiance</h2>
+    <h2 id="avis-titre">{typo(titre)}</h2>
 
     <ul class="avis__grille liste-nue">
       {avis.map(({ citation, auteur, contexte }) => (
@@ -37,10 +18,10 @@ const avis: Avis[] = [
           <figure class="avis__carte">
             <span class="avis__guillemet" aria-hidden="true">«</span>
             <blockquote>
-              <p>{citation}</p>
+              <p>{typo(citation)}</p>
             </blockquote>
             <figcaption>
-              <strong>{auteur}</strong>, {contexte}
+              <strong>{typo(auteur)}</strong>, {typo(contexte)}
             </figcaption>
           </figure>
         </li>

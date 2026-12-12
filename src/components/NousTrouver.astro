@@ -3,14 +3,18 @@ import { Picture } from 'astro:assets';
 import FlecheSortante from './FlecheSortante.astro';
 import plan from '../assets/plan/plan-nantes.png';
 import '../assets/plan/repere.css';
+import { contenus, heure, telephone } from '../scripts/sanity';
+import { typo } from '../scripts/typo';
 
-/* Textes de docs/textes.md § 8 ; une plage horaire ne se coupe jamais en fin de ligne */
-const horaires = [
-  { jour: 'Lundi', plages: ['Fermé'] },
-  { jour: 'Mardi – vendredi', plages: ['9 h 30 – 13 h', '14 h 30 – 19 h'] },
-  { jour: 'Samedi', plages: ['9 h – 19 h'] },
-  { jour: 'Dimanche', plages: ['9 h – 13 h'] },
-];
+/* Une plage horaire ne se coupe jamais en fin de ligne. Le plan reste dans le code :
+   il se redessine depuis OpenStreetMap si la boutique déménage. */
+const boutique = (await contenus()).boutique;
+const horaires = boutique.horaires.map(({ libelle, plages }) => ({
+  jour: libelle,
+  plages: plages?.length
+    ? plages.map(({ ouverture, fermeture }) => `${heure(ouverture)} – ${heure(fermeture)}`)
+    : ['Fermé'],
+}));
 ---
 
 <section id="nous-trouver" class="nous-trouver" aria-labelledby="nous-trouver-titre">
@@ -20,7 +24,7 @@ const horaires = [
 
       <div class="nous-trouver__bloc">
         <p class="etiquette">Adresse</p>
-        <address>2 rue des Glaneuses, 44000&nbsp;Nantes</address>
+        <address>{boutique.rue}, {boutique.codePostal}&nbsp;{boutique.ville}</address>
       </div>
 
       <table class="horaires">
@@ -47,10 +51,10 @@ const horaires = [
 
       <div class="nous-trouver__bloc">
         <p class="etiquette">Accès</p>
-        <p>Tram ligne 1, arrêt Commerce, puis 5&nbsp;min à pied.</p>
+        <p>{typo(boutique.acces)}</p>
       </div>
 
-      <a class="lien-action nous-trouver__appel" href="tel:+33261912407">Appeler la boutique<span class="visuellement-masque"> au 02&nbsp;61&nbsp;91&nbsp;24&nbsp;07</span></a>
+      <a class="lien-action nous-trouver__appel" href={telephone.lien(boutique.telephone)}>Appeler la boutique<span class="visuellement-masque"> au {telephone.affiche(boutique.telephone)}</span></a>
     </div>
 
     <figure class="plan">

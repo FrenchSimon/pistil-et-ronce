@@ -82,9 +82,11 @@ Une PR par lot cohérent (socle, sections, finitions), sans captures : elles res
 
 - [x] Accroche plus impactante (08/12, branche `feat/accroche-plein-cadre`) : photo de fond plein cadre (guirlande d'églantier et de sureau d'Annie Spratt, retenue parmi 240 photos Unsplash), texte centré sous la guirlande, bande photo sous 900 px, hauteurs bornées pour garder titre et bouton visibles sur les écrans peu hauts ; bouton « Commander » de l'en-tête en aplat pivoine ; légende de l'ancienne photo retirée (`textes.md` v1.13) ; direction artistique mise à jour.
 - [x] En-tête posé sur la photo de l'accroche (08/12, branche `feat/header-sur-photo`) : piste A retenue parmi 3 comparées sur une page locale ; sur l'accueil seulement, la photo remonte sous la barre (93 px) avec un voile papier ; bouton « Commander » de l'en-tête revenu en secondaire (contour pivoine) ; direction artistique mise à jour.
+- [x] Contenus modifiables dans Sanity (12/12, branche `feat/sanity`) : espace d'édition en français (dossier `studio/`, hébergé sur `sanity.studio`) ; contenus lus à la construction, le site reste statique et les visiteurs n'appellent jamais Sanity ; photos traitées par Astro et servies par le site ; republication à chaque publication (webhook Sanity vers un crochet de déploiement Vercel) ; bandeau de fermeture exceptionnelle ; HTML identique avant et après (textes, insécables, dimensions des images, JSON-LD) ; horaires saisis en plages ; typographie française automatique ; phrase sur Sanity dans la confidentialité (`textes.md` v1.15) ; publication en ligne en ~40 s (test de bout en bout sur la branche) ; notice client dans le portfolio. PageSpeed à mesurer en production après la fusion.
 
 ## Décisions ouvertes
 
+- [ ] Après la fusion de `feat/sanity` : supprimer le crochet Vercel `sanity-test-branche` et le webhook Sanity « TEMPORAIRE », vérifier le premier déploiement de production (~2 min sans cache), mesurer PageSpeed (noté le 12/12).
 - [ ] Vérifier l'accroche dans Safari (iPhone ou Mac récent) : WebKit de Playwright n'est plus disponible sur macOS 12 (noté le 08/12).
 - [x] Adresse du site : sous-domaine Vercel, `pistil-et-ronce.vercel.app` (décidé le 25/11).
 - [x] Carte : image statique, style sur mesure en niveaux de gris (décidé le 24/11).

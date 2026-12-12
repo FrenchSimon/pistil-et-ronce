@@ -16,14 +16,14 @@ const mois = [
   'décembre',
 ];
 
-// Mois en saison, numérotés de 1 (janvier) à 12 (décembre)
-const fleurs = [
-  { nom: 'Tulipe', saison: [2, 3, 4] },
-  { nom: 'Renoncule', saison: [2, 3, 4] },
-  { nom: 'Pivoine', saison: [5, 6] },
-  { nom: 'Dahlia', saison: [7, 8, 9, 10] },
-  { nom: 'Cosmos', saison: [7, 8, 9] },
-];
+import type { Contenus } from '../scripts/sanity';
+
+interface Props {
+  /* Mois en saison, numérotés de 1 (janvier) à 12 (décembre) */
+  fleurs: Contenus['facon']['fleurs'];
+}
+
+const { fleurs } = Astro.props;
 ---
 
 <button class="bouton-secondaire calendrier__ouvrir" type="button" popovertarget="calendrier">
@@ -53,7 +53,7 @@ const fleurs = [
         </tr>
       </thead>
       <tbody>
-        {fleurs.map(({ nom, saison }) => (
+        {fleurs.map(({ nom, mois: saison }) => (
           <tr>
             <th scope="row">{nom}</th>
             {mois.map((_, i) =>

@@ -1,5 +1,6 @@
 # Textes · Pistil & Ronce (one page)
 
+> Version 1.15 · 2026-12-12 · Statut : **validé** (v1.15 : contenus des sections modifiables dans Sanity ; bandeau de fermeture exceptionnelle, § 0 bis ; phrase sur Sanity dans la confidentialité, § 11)
 > Version 1.14 · 2026-12-08 · Statut : **validé** (v1.14 : tirets quadratins retirés du bandeau, des titres de page et du pied de page)
 > Version 1.13 · 2026-12-08 · Statut : **validé** (v1.13 : légende de la photo d'accroche retirée, la photo devient un fond décoratif)
 > Version 1.12 · 2026-11-29 · Statut : **validé** (v1.12 : libellés des boutons du carrousel des réalisations)
@@ -17,6 +18,7 @@
 > Version 1 · 2026-11-24 · Statut : **validé** (ton, prix, section « Notre façon de faire », avis fictifs signalés)
 > Ton : chaleureux, simple, vouvoiement. Phrases courtes. Aucune promesse invérifiable.
 > Tout est fictif : adresse, téléphone, e-mail, avis.
+> **Depuis le 12/12, les textes des § 3 à 9 sont saisis dans Sanity** (https://pistil-et-ronce.sanity.studio) : ce fichier reste la version de départ, reprise par `studio/scripts/importer.ts`. Les textes restés dans le code (navigation, boutons, formulaire, mentions légales, 404, référencement) se modifient toujours ici d'abord.
 > - Adresse vérifiée le 24/11/2026 : aucune « rue des Glaneuses » à Nantes (Base Adresse Nationale, OpenStreetMap) ; le nom existe dans d'autres villes.
 > - Téléphone vérifié le 24/11/2026 : bloc 02 61 91 xx xx réservé par l'ARCEP aux œuvres de fiction, jamais attribué (décision n° 2018-0881, annexe 1, § 2.5.12).
 
@@ -27,6 +29,14 @@
 Boutique fictive · Site réalisé par Simon Dabin · [Voir le code](https://github.com/…)
 
 > v1.14, validé le 08/12/2026 : plus aucun tiret quadratin (règle d'`AGENTS.md`). Bandeau et titres de page : « · » ; pied de page : virgule ; attributions des avis entre parenthèses.
+
+## 0 bis. Bandeau de fermeture exceptionnelle (Sanity, masqué par défaut)
+
+Sous le bandeau de démo, sur toutes les pages, seulement quand il est activé et entre ses deux dates.
+
+**Fermeture exceptionnelle :** La boutique est fermée du 24 au 31 août. Les commandes reprennent le 1er septembre.
+
+> v1.15, validé le 12/12/2026 : l'étiquette « Fermeture exceptionnelle : » est dans le code ; le message et les dates (17 au 31 août 2027 pour l'exemple) sont dans Sanity.
 
 ## 1. Référencement (invisible)
 
@@ -201,7 +211,7 @@ Site réalisé par Simon Dabin, boutique fictive.
 
 **Aucun cookie, aucun traceur :** Pas de mesure d'audience, pas de publicité, pas de bouton de réseau social. C'est pourquoi aucun bandeau ne vous demande votre accord.
 
-**Aucun service tiers :** Les polices, les photos et le plan sont hébergés avec le site. Votre navigateur ne contacte aucun autre serveur.
+**Aucun service tiers :** Les polices, les photos et le plan sont hébergés avec le site. Votre navigateur ne contacte aucun autre serveur. Contenus gérés avec Sanity, lus à la construction du site : aucune donnée des visiteurs ne lui est transmise.
 
 **Journaux de l'hébergeur :** Comme tout hébergeur, Vercel enregistre des données techniques de connexion (adresse IP, pages demandées, date) pour faire fonctionner et protéger le service. Ces journaux peuvent être traités aux États-Unis ; Simon Dabin ne s'en sert pas. Voir la [politique de confidentialité de Vercel](https://vercel.com/legal/privacy-policy).
 

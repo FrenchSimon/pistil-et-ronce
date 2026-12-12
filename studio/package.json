@@ -1,0 +1,26 @@
+{
+  "name": "pistil-et-ronce-studio",
+  "private": true,
+  "type": "module",
+  "description": "Espace d'édition (Sanity Studio) des contenus de Pistil & Ronce.",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "importer": "sanity exec scripts/importer.ts --with-user-token"
+  },
+  "dependencies": {
+    "@sanity/locale-fr-fr": "1.2.39",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "7.0.0",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
+  }
+}
