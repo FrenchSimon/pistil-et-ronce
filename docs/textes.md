@@ -1,5 +1,6 @@
 # Textes · Pistil & Ronce (one page)
 
+> Version 1.15 · 2026-12-12 · Statut : **à valider** (v1.15 : contenus des sections modifiables dans Sanity ; bandeau de fermeture exceptionnelle, § 0 bis)
 > Version 1.14 · 2026-12-08 · Statut : **validé** (v1.14 : tirets quadratins retirés du bandeau, des titres de page et du pied de page)
 > Version 1.13 · 2026-12-08 · Statut : **validé** (v1.13 : légende de la photo d'accroche retirée, la photo devient un fond décoratif)
 > Version 1.12 · 2026-11-29 · Statut : **validé** (v1.12 : libellés des boutons du carrousel des réalisations)
@@ -17,6 +18,7 @@
 > Version 1 · 2026-11-24 · Statut : **validé** (ton, prix, section « Notre façon de faire », avis fictifs signalés)
 > Ton : chaleureux, simple, vouvoiement. Phrases courtes. Aucune promesse invérifiable.
 > Tout est fictif : adresse, téléphone, e-mail, avis.
+> **Depuis le 12/12, les textes des § 3 à 9 sont saisis dans Sanity** (https://pistil-et-ronce.sanity.studio) : ce fichier reste la version de départ, reprise par `studio/scripts/importer.ts`. Les textes restés dans le code (navigation, boutons, formulaire, mentions légales, 404, référencement) se modifient toujours ici d'abord.
 > - Adresse vérifiée le 24/11/2026 : aucune « rue des Glaneuses » à Nantes (Base Adresse Nationale, OpenStreetMap) ; le nom existe dans d'autres villes.
 > - Téléphone vérifié le 24/11/2026 : bloc 02 61 91 xx xx réservé par l'ARCEP aux œuvres de fiction, jamais attribué (décision n° 2018-0881, annexe 1, § 2.5.12).
 
@@ -27,6 +29,14 @@
 Boutique fictive · Site réalisé par Simon Dabin · [Voir le code](https://github.com/…)
 
 > v1.14, validé le 08/12/2026 : plus aucun tiret quadratin (règle d'`AGENTS.md`). Bandeau et titres de page : « · » ; pied de page : virgule ; attributions des avis entre parenthèses.
+
+## 0 bis. Bandeau de fermeture exceptionnelle (Sanity, masqué par défaut)
+
+Sous le bandeau de démo, sur toutes les pages, seulement quand il est activé et entre ses deux dates.
+
+**Fermeture exceptionnelle :** La boutique est fermée du 24 au 31 août. Les commandes reprennent le 1er septembre.
+
+> v1.15, à valider : l'étiquette « Fermeture exceptionnelle : » est dans le code ; le message et les dates (17 au 31 août 2027 pour l'exemple) sont dans Sanity.
 
 ## 1. Référencement (invisible)
 
