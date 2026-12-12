@@ -11,6 +11,7 @@ Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfo
 - **But :** prouver l'offre « site vitrine one page » (550 € + 49 €/mois) auprès des PME, et mesurer le niveau de design obtenu avec l'IA, et en combien de temps.
 - **Suivi :** fiche du projet dans `~/Local Sites/portfolio/docs/demo-fleuriste.md` (cocher ses cases à la fin de chaque étape) ; décisions importantes dans le journal de `~/Local Sites/portfolio/ROADMAP.md`.
 - **Contenu validé :** `docs/textes.md`. Ne pas modifier un texte validé sans mon accord.
+- **Contenus dans Sanity** (depuis le 12/12) : les textes, horaires, prix, photos et avis des sections sont saisis dans l'espace d'édition (`studio/`, https://pistil-et-ronce.sanity.studio) et lus à la construction. Ne jamais publier ni modifier un contenu dans Sanity sans mon accord : chaque publication reconstruit le site en production.
 
 ### Tout est fictif, et doit le rester
 
@@ -35,7 +36,7 @@ Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfo
 
 ## Stack
 
-- **À décider** à l'étape « Réalisation », par une proposition argumentée que je valide : site statique, rapide, sans CMS, hébergé sur Vercel.
+- Site statique Astro 7 sur Vercel (`docs/stack.md`) ; contenus dans Sanity depuis le 12/12, lus à la construction : les visiteurs n'appellent jamais Sanity.
 - Ne pas se fier à sa mémoire pour les API des outils : consulter la documentation de la version installée.
 
 ## Git et GitHub
@@ -70,7 +71,7 @@ Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfo
 
   Présenter le diff, commiter en local, ne pousser que sur ma demande.
 - **Branche + PR** (`gh pr create`, après `controles-pr`) dans tous les autres cas, notamment dès que le changement touche :
-  - le site : `src/`, `public/`, `contenu/`, `astro.config.mjs` ;
+  - le site : `src/`, `public/`, `contenu/`, `astro.config.mjs`, `studio/` ;
   - la production et la sécurité : `vercel.json`, `package.json`, `package-lock.json`, `.npmrc`, `.nvmrc`, `.gitignore` ;
   - les règles et l'outillage : `AGENTS.md`, `CLAUDE.md`, `.claude/`, `scripts/` ;
   - un contenu validé : `docs/textes.md`, `docs/direction-artistique.md`.
@@ -80,6 +81,7 @@ Site vitrine **one page** d'une fleuriste **fictive** à Nantes, démo du portfo
 ## Sécurité
 
 - Jamais de secret dans le dépôt (`.env`, clés, jetons) ; `.env` et `.env*.local` sont ignorés par Git.
+- L'adresse du crochet de déploiement Vercel est un secret (elle lance une construction) : elle ne vit que dans le webhook Sanity, jamais dans le dépôt ni dans une conversation.
 - Aucun script tiers (analytics, widgets, CDN) : tout est auto-hébergé. Sinon, version figée et `integrity` (SRI).
 - En-têtes HTTP via `vercel.json` : CSP stricte (`default-src 'self'`, pas d'`unsafe-inline` si possible, `frame-ancestors 'none'`), HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictive. Viser A sur securityheaders.com.
 - Dépendances minimales et à jour : `npm audit` sans faille haute ou critique avant chaque PR.
