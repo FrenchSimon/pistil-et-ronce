@@ -86,7 +86,7 @@ Une PR par lot cohérent (socle, sections, finitions), sans captures : elles res
 
 ## Décisions ouvertes
 
-- [ ] Après la fusion de `feat/sanity` : supprimer le crochet Vercel `sanity-test-branche` et le webhook Sanity « TEMPORAIRE », vérifier le premier déploiement de production (~2 min sans cache), mesurer PageSpeed (noté le 12/12).
+- [x] Après la fusion de `feat/sanity` (PR #45, 12/12) : crochet Vercel `sanity-test-branche` et webhook Sanity « TEMPORAIRE » supprimés ; production en ligne ~1 min 20 après la fusion ; PageSpeed inchangé (performances, accessibilité et bonnes pratiques 100, SEO 66 à cause du `noindex` voulu).
 - [ ] Vérifier l'accroche dans Safari (iPhone ou Mac récent) : WebKit de Playwright n'est plus disponible sur macOS 12 (noté le 08/12).
 - [x] Adresse du site : sous-domaine Vercel, `pistil-et-ronce.vercel.app` (décidé le 25/11).
 - [x] Carte : image statique, style sur mesure en niveaux de gris (décidé le 24/11).
